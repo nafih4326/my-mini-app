@@ -8,7 +8,6 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
     <style>
         :root {
             --bg: #000000;
@@ -27,652 +26,158 @@
             --radius-lg: 22px;
             --radius-md: 16px;
         }
-
-        * {
-            margin: 0; padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-font-smoothing: antialiased;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-font-smoothing: antialiased; }
         html, body { height: 100%; overflow-x: hidden; }
-
-        body {
-            background: var(--bg);
-            color: var(--text-main);
-            min-height: 100dvh;
-            display: flex;
-            justify-content: center;
-            background-image:
-                radial-gradient(circle at 0% 0%, rgba(255, 42, 75, 0.15) 0%, transparent 45%),
-                radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.06) 0%, transparent 60%);
-            background-attachment: fixed;
-        }
-
-        .app-container {
-            width: 100%;
-            max-width: 500px;
-            min-height: 100dvh;
-            position: relative;
-            padding-bottom: calc(105px + env(safe-area-inset-bottom, 0px));
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header {
-            height: 66px;
-            padding: 0 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(15, 15, 20, 0.35);
-            backdrop-filter: blur(40px) saturate(180%);
-            -webkit-backdrop-filter: blur(40px) saturate(180%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            position: sticky;
-            top: 0;
-            z-index: 999;
-        }
-
+        body { background: #000000; color: var(--text-main); min-height: 100dvh; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 500px; min-height: 100dvh; position: relative; padding-bottom: calc(105px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
+        .header { height: 66px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); border-bottom: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06); position: sticky; top: 0; z-index: 999; }
         .logo-section h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
         .logo-section h1 span.extra { color: var(--red-brand); text-shadow: 0 0 18px rgba(255, 42, 75, 0.55); }
         .logo-section h1 span.earn { color: #ffffff; }
-
-        .header-bal-badge {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: var(--green-accent);
-            padding: 7px 15px;
-            border-radius: 30px;
-            font-weight: 800;
-            font-size: 13px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.15);
-            min-width: 80px;
-            text-align: center;
-        }
-        .header-bal-badge.loading {
-            color: var(--text-sub);
-            background: rgba(148, 163, 184, 0.1);
-            border-color: rgba(148, 163, 184, 0.25);
-            box-shadow: none;
-        }
-
-        .view-section {
-            flex: 1;
-            padding: 16px;
-            display: none;
-            animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        .header-bal-badge { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--green-accent); padding: 7px 15px; border-radius: 30px; font-weight: 800; font-size: 13px; backdrop-filter: blur(10px); box-shadow: 0 4px 18px rgba(16, 185, 129, 0.15); min-width: 80px; text-align: center; }
+        .header-bal-badge.loading { color: var(--text-sub); background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.25); box-shadow: none; }
+        .view-section { flex: 1; padding: 16px; display: none; animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
         .view-section.active { display: block; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .glass-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(var(--blur-strong));
-            -webkit-backdrop-filter: blur(var(--blur-strong));
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            margin-bottom: 14px;
-            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
-        }
-
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .glass-card { background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)); border: 1px solid var(--glass-border); backdrop-filter: blur(var(--blur-strong)); -webkit-backdrop-filter: blur(var(--blur-strong)); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5); }
         .banner-wrapper { display: none; width: 100%; margin-bottom: 16px; }
-        .banner-slider {
-            display: flex; gap: 12px; overflow-x: auto;
-            scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px;
-        }
+        .banner-slider { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
         .banner-slider::-webkit-scrollbar { display: none; }
-        .banner-item {
-            flex: 0 0 100%; scroll-snap-align: start;
-            border-radius: var(--radius-lg); overflow: hidden;
-            border: 1px solid var(--glass-border-bright);
-            background: rgba(0,0,0,0.4);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            cursor: pointer;
-        }
-        .banner-item img {
-            width: 100%; height: auto; max-height: 180px;
-            object-fit: contain; display: block; background: #000;
-        }
-
-        .category-scroll {
-            display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
-            padding-bottom: 6px; margin-bottom: 12px;
-        }
+        .banner-item { flex: 0 0 100%; scroll-snap-align: start; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--glass-border-bright); background: rgba(0,0,0,0.4); box-shadow: 0 10px 25px rgba(0,0,0,0.5); cursor: pointer; }
+        .banner-item img { width: 100%; height: auto; max-height: 180px; object-fit: contain; display: block; background: #000; }
+        .category-scroll { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; margin-bottom: 12px; }
         .category-scroll::-webkit-scrollbar { display: none; }
-        .category-pill {
-            flex-shrink: 0;
-            padding: 8px 18px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
-            font-size: 12.5px; font-weight: 700;
-            color: var(--text-sub);
-            cursor: pointer; transition: all 0.22s;
-            backdrop-filter: blur(10px);
-        }
-        .category-pill.active {
-            background: linear-gradient(135deg, var(--red-brand), #d61c38);
-            border-color: transparent;
-            color: white;
-            box-shadow: 0 4px 16px rgba(255, 42, 75, 0.4);
-        }
-
-        .task-list-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 16px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-md); margin-bottom: 10px;
-            cursor: pointer; transition: all 0.2s;
-            backdrop-filter: blur(20px);
-        }
+        .category-pill { flex-shrink: 0; padding: 8px 18px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 30px; font-size: 12.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; transition: all 0.22s; backdrop-filter: blur(10px); }
+        .category-pill.active { background: linear-gradient(135deg, var(--red-brand), #d61c38); border-color: transparent; color: white; box-shadow: 0 4px 16px rgba(255, 42, 75, 0.4); }
+        .task-list-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 16px; background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 10px; cursor: pointer; transition: all 0.2s; backdrop-filter: blur(20px); }
         .task-list-item:active { transform: scale(0.98); background: var(--glass-hover); }
         .task-list-title { font-weight: 700; font-size: 13.5px; color: #fff; flex: 1; margin-right: 10px; }
-        .task-list-reward {
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: var(--green-accent);
-            padding: 6px 13px; border-radius: 20px;
-            font-weight: 800; font-size: 12.5px;
-            white-space: nowrap;
-        }
-
-        .glass-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.045);
-            border: 1px solid var(--glass-border);
-            padding: 13px 15px;
-            border-radius: var(--radius-md);
-            color: white;
-            font-size: 14px;
-            outline: none;
-            margin-bottom: 11px;
-            font-family: inherit;
-        }
+        .task-list-reward { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--green-accent); padding: 6px 13px; border-radius: 20px; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+        .glass-input { width: 100%; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--glass-border); padding: 13px 15px; border-radius: var(--radius-md); color: white; font-size: 14px; outline: none; margin-bottom: 11px; font-family: inherit; }
         .glass-input::placeholder { color: #64748b; }
         .glass-input:focus { border-color: var(--red-brand); }
-
-        .glass-btn {
-            width: 100%;
-            background: var(--glass-base);
-            border: 1px solid var(--glass-border);
-            color: white;
-            padding: 13px;
-            border-radius: var(--radius-md);
-            font-weight: 700;
-            font-size: 13.5px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.22s;
-            backdrop-filter: blur(10px);
-            font-family: inherit;
-        }
-        .glass-btn.primary {
-            background: linear-gradient(135deg, var(--red-brand), #d61c38);
-            border: none;
-            box-shadow: 0 6px 22px rgba(255, 42, 75, 0.35);
-        }
-        .glass-btn.danger {
-            background: rgba(239, 68, 68, 0.18);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #f87171;
-        }
-        .glass-btn.success {
-            background: rgba(16, 185, 129, 0.18);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            color: var(--green-accent);
-        }
-        .glass-btn.warning {
-            background: rgba(245, 158, 11, 0.18);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            color: var(--yellow-accent);
-        }
+        .glass-btn { width: 100%; background: var(--glass-base); border: 1px solid var(--glass-border); color: white; padding: 13px; border-radius: var(--radius-md); font-weight: 700; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.22s; backdrop-filter: blur(10px); font-family: inherit; }
+        .glass-btn.primary { background: linear-gradient(135deg, var(--red-brand), #d61c38); border: none; box-shadow: 0 6px 22px rgba(255, 42, 75, 0.35); }
+        .glass-btn.danger { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; }
+        .glass-btn.success { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.4); color: var(--green-accent); }
+        .glass-btn.warning { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--yellow-accent); }
         .glass-btn:active { transform: scale(0.97); }
-
-        .glass-btn.round {
-            border-radius: 50%;
-            width: 54px; height: 54px;
-            padding: 0;
-            flex: 0 0 54px;
-        }
-
-        .wallet-balance-card {
-            position: relative;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.1));
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: var(--radius-lg);
-            padding: 24px 20px;
-            margin-bottom: 14px;
-            text-align: center;
-            backdrop-filter: blur(30px);
-            box-shadow: 0 12px 40px rgba(16, 185, 129, 0.15);
-            overflow: hidden;
-        }
-        .wallet-balance-label {
-            font-size: 11px; color: var(--text-sub); font-weight: 700;
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-        .wallet-balance-amount {
-            font-size: 42px; font-weight: 800; color: var(--green-accent);
-            margin: 10px 0; letter-spacing: -1px;
-            text-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
-        }
-        .refresh-icon-btn {
-            position: absolute; top: 14px; left: 14px;
-            width: 38px; height: 38px; border-radius: 50%;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid var(--glass-border);
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; cursor: pointer; font-size: 14px;
-            transition: all 0.2s;
-        }
+        .glass-btn.round { border-radius: 50%; width: 54px; height: 54px; padding: 0; flex: 0 0 54px; }
+        .wallet-balance-card { position: relative; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-lg); padding: 24px 20px; margin-bottom: 14px; text-align: center; backdrop-filter: blur(30px); box-shadow: 0 12px 40px rgba(16, 185, 129, 0.15); overflow: hidden; }
+        .wallet-balance-label { font-size: 11px; color: var(--text-sub); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .wallet-balance-amount { font-size: 42px; font-weight: 800; color: var(--green-accent); margin: 10px 0; letter-spacing: -1px; text-shadow: 0 0 30px rgba(16, 185, 129, 0.4); }
+        .refresh-icon-btn { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; font-size: 14px; transition: all 0.2s; }
         .refresh-icon-btn:active { transform: scale(0.92); }
         .refresh-icon-btn.spinning i { animation: spin 0.8s linear infinite; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-        .upi-card {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 16px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.06));
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            border-radius: var(--radius-md); margin-bottom: 12px;
-            cursor: pointer; transition: all 0.2s;
-        }
+        .upi-card { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.06)); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: var(--radius-md); margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
         .upi-card:active { transform: scale(0.98); }
         .upi-card-left { display: flex; align-items: center; gap: 12px; flex: 1; overflow: hidden; }
-        .upi-icon-circle {
-            width: 42px; height: 42px; border-radius: 50%;
-            background: rgba(139, 92, 246, 0.2);
-            color: var(--purple-accent);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 17px; flex-shrink: 0;
-        }
-        .upi-card-value {
-            font-size: 13px; font-weight: 700; color: #fff;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
+        .upi-icon-circle { width: 42px; height: 42px; border-radius: 50%; background: rgba(139, 92, 246, 0.2); color: var(--purple-accent); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+        .upi-card-value { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .upi-card-sub { font-size: 10.5px; color: var(--text-sub); margin-top: 2px; }
-
-        .withdraw-quick-input {
-            font-size: 36px; font-weight: 800; text-align: center;
-            color: var(--green-accent); background: transparent;
-            border: none; outline: none; width: 100%;
-            margin: 8px 0;
-        }
-        .withdraw-limits {
-            display: flex; justify-content: space-between;
-            font-size: 11px; color: var(--text-sub);
-            padding: 0 4px; margin-bottom: 12px;
-        }
-
-        .gpay-search-result {
-            display: flex; align-items: center; gap: 12px;
-            padding: 13px 14px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-md);
-            margin-bottom: 8px; cursor: pointer;
-        }
+        .withdraw-quick-input { font-size: 36px; font-weight: 800; text-align: center; color: var(--green-accent); background: transparent; border: none; outline: none; width: 100%; margin: 8px 0; }
+        .withdraw-limits { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); padding: 0 4px; margin-bottom: 12px; }
+        .gpay-search-result { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 8px; cursor: pointer; }
         .gpay-search-result:active { background: var(--glass-hover); }
-        .gpay-avatar {
-            width: 46px; height: 46px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--blue-accent), var(--red-brand));
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 17px; color: #fff;
-            flex-shrink: 0;
-            object-fit: cover;
-        }
-
-        .quickpay-people-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            gap: 12px; margin-top: 12px; margin-bottom: 16px;
-        }
-        .quickpay-person-item {
-            display: flex; flex-direction: column;
-            align-items: center; cursor: pointer; text-align: center;
-        }
-        .quickpay-avatar {
-            width: 52px; height: 52px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--blue-accent), var(--red-brand));
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 17px; color: #fff;
-            border: 2px solid var(--glass-border-bright);
-            margin-bottom: 5px; object-fit: cover;
-        }
-        .quickpay-person-name {
-            font-size: 10.5px; font-weight: 600;
-            color: var(--text-main); width: 100%;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-
+        .gpay-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-accent), var(--red-brand)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #fff; flex-shrink: 0; object-fit: cover; }
+        .quickpay-people-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; margin-bottom: 16px; }
+        .quickpay-person-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center; }
+        .quickpay-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-accent), var(--red-brand)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #fff; border: 2px solid var(--glass-border-bright); margin-bottom: 5px; object-fit: cover; }
+        .quickpay-person-name { font-size: 10.5px; font-weight: 600; color: var(--text-main); width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .search-box-wrapper { position: relative; margin-bottom: 14px; }
-        .search-box-wrapper i {
-            position: absolute; left: 15px; top: 50%;
-            transform: translateY(-50%); color: var(--text-sub);
-            font-size: 14px; pointer-events: none;
-        }
+        .search-box-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-sub); font-size: 14px; pointer-events: none; }
         .search-box-wrapper input { padding-left: 42px; margin-bottom: 0; }
-
-        .tx-history-item {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 14px; background: rgba(255,255,255,0.03);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-md); margin-bottom: 9px; cursor: pointer;
-        }
+        .tx-history-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 9px; cursor: pointer; }
         .tx-history-left { display: flex; align-items: center; gap: 11px; }
-        .tx-history-icon {
-            width: 38px; height: 38px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 14px;
-        }
+        .tx-history-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
         .tx-history-icon.out { background: rgba(239, 68, 68, 0.15); color: #f87171; }
-
         .profile-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-        .profile-avatar-wrap {
-            width: 68px; height: 68px; border-radius: 50%;
-            border: 2px solid var(--red-brand); padding: 2px;
-            background: linear-gradient(135deg, var(--blue-accent), var(--red-brand));
-            flex-shrink: 0; overflow: hidden;
-        }
-        .profile-avatar-wrap img {
-            width: 100%; height: 100%;
-            border-radius: 50%; object-fit: cover; display: block;
-        }
-        .profile-avatar-fallback {
-            width: 100%; height: 100%; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 26px; font-weight: 800; color: #fff;
-            background: linear-gradient(135deg, var(--blue-accent), var(--red-brand));
-        }
-        .uid-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: var(--glass-base); border: 1px solid var(--glass-border);
-            padding: 5px 12px; border-radius: 12px;
-            font-size: 11.5px; color: var(--text-sub);
-            cursor: pointer; margin-top: 5px;
-        }
-        .blue-tick-badge {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 18px; height: 18px; border-radius: 50%;
-            background: #1d9bf0;
-            color: white; font-size: 10px;
-            margin-left: 5px; vertical-align: middle;
-        }
-
-        .menu-list-link {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 16px 18px; background: var(--glass-base);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-md); margin-bottom: 10px;
-            cursor: pointer; font-weight: 600; font-size: 13.5px;
-        }
+        .profile-avatar-wrap { width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--red-brand); padding: 2px; background: linear-gradient(135deg, var(--blue-accent), var(--red-brand)); flex-shrink: 0; overflow: hidden; }
+        .profile-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+        .profile-avatar-fallback { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--blue-accent), var(--red-brand)); }
+        .uid-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--glass-base); border: 1px solid var(--glass-border); padding: 5px 12px; border-radius: 12px; font-size: 11.5px; color: var(--text-sub); cursor: pointer; margin-top: 5px; }
+        .blue-tick-badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #1d9bf0; color: white; font-size: 10px; margin-left: 5px; vertical-align: middle; }
+        .menu-list-link { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: var(--glass-base); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 10px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
         .menu-list-link:active { background: var(--glass-hover); transform: scale(0.99); }
-
-        .bottom-nav {
-            position: fixed; bottom: 14px; left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 28px); max-width: 460px; height: 68px;
-            background: rgba(15, 15, 20, 0.4);
-            backdrop-filter: blur(40px) saturate(200%);
-            -webkit-backdrop-filter: blur(40px) saturate(200%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 26px;
-            display: flex; justify-content: space-around; align-items: center;
-            z-index: 1000;
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-        .nav-link {
-            display: flex; flex-direction: column; align-items: center;
-            color: var(--text-sub); font-size: 10.5px; font-weight: 700;
-            gap: 3px; cursor: pointer; padding: 6px 14px; border-radius: 14px;
-            transition: all 0.2s;
-        }
+        .bottom-nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 460px; height: 68px; background: rgba(0, 0, 0, 0.15); backdrop-filter: blur(50px) saturate(220%); -webkit-backdrop-filter: blur(50px) saturate(220%); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 26px; display: flex; justify-content: space-around; align-items: center; z-index: 1000; padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+        .nav-link { display: flex; flex-direction: column; align-items: center; color: var(--text-sub); font-size: 10.5px; font-weight: 700; gap: 3px; cursor: pointer; padding: 6px 14px; border-radius: 14px; transition: all 0.2s; }
         .nav-link i { font-size: 18px; }
-        .nav-link.active {
-            color: var(--red-brand);
-            background: rgba(255, 42, 75, 0.12);
-        }
-
-        .full-sub-page {
-            position: fixed; top: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 100%; max-width: 500px; height: 100dvh;
-            background: var(--bg); z-index: 2000;
-            display: none; flex-direction: column;
-            overflow-y: auto; padding: 18px;
-            padding-top: max(18px, env(safe-area-inset-top, 18px));
-            padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
-        }
+        .nav-link.active { color: var(--red-brand); background: rgba(255, 42, 75, 0.12); }
+        .full-sub-page { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 500px; height: 100dvh; background: var(--bg); z-index: 2000; display: none; flex-direction: column; overflow-y: auto; padding: 18px; padding-top: max(18px, env(safe-area-inset-top, 18px)); padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
         .full-sub-page.active { display: flex; }
-
-        .sub-page-header {
-            display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
-            position: sticky; top: 0;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(20px);
-            margin-left: -18px; margin-right: -18px;
-            padding: 12px 18px; z-index: 10;
-            border-bottom: 1px solid var(--glass-border);
-        }
-        .back-circle-btn {
-            width: 40px; height: 40px; border-radius: 50%;
-            background: var(--glass-base); border: 1px solid var(--glass-border);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 15px; color: #fff; cursor: pointer; flex-shrink: 0;
-        }
-
-        .chat-pay-page {
-            position: fixed; top: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 100%; max-width: 500px; height: 100dvh;
-            background: var(--bg); z-index: 3000;
-            display: none; flex-direction: column;
-        }
+        .sub-page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; position: sticky; top: 0; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); margin-left: -18px; margin-right: -18px; padding: 12px 18px; z-index: 10; border-bottom: 1px solid var(--glass-border); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+        .back-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--glass-base); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; cursor: pointer; flex-shrink: 0; }
+        .chat-pay-page { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 500px; height: 100dvh; background: var(--bg); z-index: 3000; display: none; flex-direction: column; }
         .chat-pay-page.active { display: flex; }
-
-        .chat-header {
-            padding: 14px 18px;
-            background: rgba(15, 15, 20, 0.5);
-            backdrop-filter: blur(30px);
-            border-bottom: 1px solid var(--glass-border);
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .chat-body {
-            flex: 1; padding: 18px; overflow-y: auto;
-            display: flex; flex-direction: column; gap: 12px;
-        }
-        .chat-text-msg {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--glass-border);
-            padding: 11px 15px;
-            border-radius: 16px 16px 4px 16px;
-            max-width: 78%; align-self: flex-end;
-            font-size: 13px; line-height: 1.4;
-            word-break: break-word;
-        }
-        .chat-bubble-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-            border: 1px solid var(--glass-border-bright);
-            border-radius: 18px; padding: 16px;
-            max-width: 80%; align-self: flex-end;
-        }
-        .chat-footer-bar {
-            padding: 12px 14px;
-            background: rgba(15, 15, 20, 0.5);
-            backdrop-filter: blur(30px);
-            border-top: 1px solid var(--glass-border);
-            display: flex; gap: 9px; flex-direction: column;
-        }
+        .chat-header { padding: 14px 18px; background: rgba(0,0,0,0.4); backdrop-filter: blur(30px); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between; }
+        .chat-body { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .chat-text-msg { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border); padding: 11px 15px; border-radius: 16px 16px 4px 16px; max-width: 78%; align-self: flex-end; font-size: 13px; line-height: 1.4; word-break: break-word; }
+        .chat-bubble-card { background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); border: 1px solid var(--glass-border-bright); border-radius: 18px; padding: 16px; max-width: 80%; align-self: flex-end; }
+        .chat-footer-bar { padding: 12px 14px; background: rgba(0,0,0,0.4); backdrop-filter: blur(30px); border-top: 1px solid var(--glass-border); display: flex; gap: 9px; flex-direction: column; }
         .chat-input-row { display: flex; gap: 8px; width: 100%; align-items: center; }
-
-        .glass-modal {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.88);
-            backdrop-filter: blur(14px);
-            z-index: 10000; display: none;
-            align-items: center; justify-content: center; padding: 20px;
-        }
+        .glass-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(14px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .glass-modal.active { display: flex; }
-        .modal-body {
-            background: rgba(10, 10, 10, 0.97);
-            border: 1px solid var(--glass-border-bright);
-            width: 100%; max-width: 380px;
-            border-radius: 24px; padding: 22px;
-            max-height: 90vh; overflow-y: auto;
-        }
-
-        .success-anim {
-            width: 90px; height: 90px; border-radius: 50%;
-            background: rgba(16, 185, 129, 0.15);
-            border: 3px solid var(--green-accent);
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 18px auto;
-            animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+        .modal-body { background: rgba(10, 10, 10, 0.97); border: 1px solid var(--glass-border-bright); width: 100%; max-width: 380px; border-radius: 24px; padding: 22px; max-height: 90vh; overflow-y: auto; }
+        .success-anim { width: 90px; height: 90px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); border: 3px solid var(--green-accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px auto; animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .success-anim i { font-size: 42px; color: var(--green-accent); }
-        @keyframes successPop {
-            0% { transform: scale(0); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .admin-stats-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 10px; margin-bottom: 14px;
-        }
-        .admin-stat-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-md); padding: 14px;
-        }
-        .admin-stat-card .label {
-            font-size: 10.5px; color: var(--text-sub);
-            text-transform: uppercase; font-weight: 700; margin-bottom: 5px;
-        }
+        @keyframes successPop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .admin-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+        .admin-stat-card { background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 14px; }
+        .admin-stat-card .label { font-size: 10.5px; color: var(--text-sub); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; }
         .admin-stat-card .value { font-size: 22px; font-weight: 800; color: #fff; }
-
-        .admin-menu-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 10px; margin-bottom: 14px;
-        }
-        .admin-menu-btn {
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center; gap: 8px;
-            padding: 14px 8px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-md); cursor: pointer; text-align: center;
-        }
+        .admin-menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+        .admin-menu-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px; background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid var(--glass-border); border-radius: var(--radius-md); cursor: pointer; text-align: center; }
         .admin-menu-btn:active { background: var(--glass-hover); transform: scale(0.97); }
         .admin-menu-btn i { font-size: 20px; }
         .admin-menu-btn span { font-size: 11px; font-weight: 700; color: #fff; }
-
         .admin-section { display: none; }
         .admin-section.active { display: block; }
-
-        .admin-section-title {
-            font-size: 14px; font-weight: 800;
-            margin: 4px 0 12px 0;
-            display: flex; align-items: center; gap: 8px;
-        }
+        .admin-section-title { font-size: 14px; font-weight: 800; margin: 4px 0 12px 0; display: flex; align-items: center; gap: 8px; }
         .admin-section-title i { color: var(--red-brand); }
-
-        .admin-toggle-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 14px; background: var(--glass-base);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-md); margin-bottom: 9px;
-        }
+        .admin-toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--glass-base); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 9px; }
         .admin-toggle-row span { font-size: 12.5px; font-weight: 600; }
         .switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
         .switch input { display: none; }
-        .switch .slider {
-            position: absolute; cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(255,255,255,0.12);
-            border-radius: 24px; transition: 0.3s;
-        }
-        .switch .slider:before {
-            content: ""; position: absolute;
-            height: 18px; width: 18px; left: 3px; bottom: 3px;
-            background: white; border-radius: 50%; transition: 0.3s;
-        }
+        .switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.12); border-radius: 24px; transition: 0.3s; }
+        .switch .slider:before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; }
         .switch input:checked + .slider { background: var(--green-accent); }
         .switch input:checked + .slider:before { transform: translateX(18px); }
-
-        .blocked-banner-bar {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #f87171; text-align: center;
-            padding: 9px; border-radius: 12px;
-            font-size: 11.5px; font-weight: 700;
-        }
-        .banner-manage-row {
-            display: flex; justify-content: space-between; align-items: center;
-            background: rgba(0,0,0,0.35);
-            border: 1px solid var(--glass-border);
-            padding: 9px 12px; border-radius: 12px;
-            margin-bottom: 9px; gap: 8px;
-        }
-
-        .user-list-item {
-            display: flex; align-items: center; gap: 11px;
-            padding: 11px 13px; background: rgba(255,255,255,0.03);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px; margin-bottom: 8px; cursor: pointer;
-        }
+        .blocked-banner-bar { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; text-align: center; padding: 9px; border-radius: 12px; font-size: 11.5px; font-weight: 700; }
+        .banner-manage-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.35); border: 1px solid var(--glass-border); padding: 9px 12px; border-radius: 12px; margin-bottom: 9px; gap: 8px; }
+        .user-list-item { display: flex; align-items: center; gap: 11px; padding: 11px 13px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 14px; margin-bottom: 8px; cursor: pointer; }
         .user-list-item:active { background: var(--glass-hover); transform: scale(0.99); }
-        .user-list-avatar {
-            width: 40px; height: 40px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--blue-accent), var(--purple-accent));
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0;
-        }
+        .user-list-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-accent), var(--purple-accent)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0; overflow: hidden; }
+        .user-list-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
         .user-list-info { flex: 1; overflow: hidden; }
-        .user-list-name {
-            font-weight: 700; font-size: 13px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .user-list-meta {
-            font-size: 10.5px; color: var(--text-sub); margin-top: 2px;
-        }
-        .user-list-bal {
-            font-weight: 800; font-size: 13px;
-            color: var(--green-accent); flex-shrink: 0;
-        }
-
-        .detail-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 11px 14px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px; margin-bottom: 8px;
-            font-size: 12.5px;
-        }
+        .user-list-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-list-meta { font-size: 10.5px; color: var(--text-sub); margin-top: 2px; }
+        .user-list-bal { font-weight: 800; font-size: 13px; color: var(--green-accent); flex-shrink: 0; }
+        .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; margin-bottom: 8px; font-size: 12.5px; }
         .detail-row .label { color: var(--text-sub); font-weight: 600; }
         .detail-row .value { color: #fff; font-weight: 700; }
-
-        .list-item-row {
-            padding: 11px 13px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px; margin-bottom: 8px;
-            font-size: 12px;
-        }
-
+        .list-item-row { padding: 11px 13px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; margin-bottom: 8px; font-size: 12px; }
+        .podium-row { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin-bottom: 22px; padding: 20px 6px; }
+        .podium-item { flex: 1; display: flex; flex-direction: column; align-items: center; max-width: 130px; }
+        .podium-avatar { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; overflow: hidden; border: 3px solid; }
+        .podium-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .podium-1 .podium-avatar { width: 84px; height: 84px; font-size: 26px; border-color: gold; box-shadow: 0 0 30px rgba(255, 215, 0, 0.5); background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .podium-2 .podium-avatar { width: 68px; height: 68px; font-size: 22px; border-color: #c0c0c0; box-shadow: 0 0 20px rgba(192, 192, 192, 0.4); background: linear-gradient(135deg, #64748b, #94a3b8); }
+        .podium-3 .podium-avatar { width: 68px; height: 68px; font-size: 22px; border-color: #cd7f32; box-shadow: 0 0 20px rgba(205, 127, 50, 0.4); background: linear-gradient(135deg, #b45309, #d97706); }
+        .podium-name { font-size: 11px; font-weight: 700; margin-top: 6px; text-align: center; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .podium-bal { font-size: 12.5px; font-weight: 800; color: var(--green-accent); margin-top: 2px; }
+        .podium-medal { font-size: 18px; margin-bottom: 2px; }
+        .history-tabs { display: flex; gap: 8px; margin-bottom: 16px; background: var(--glass-base); padding: 5px; border-radius: 16px; border: 1px solid var(--glass-border); }
+        .history-tab { flex: 1; padding: 10px; text-align: center; font-weight: 700; font-size: 12.5px; border-radius: 12px; cursor: pointer; color: var(--text-sub); transition: all 0.2s; }
+        .history-tab.active { background: linear-gradient(135deg, var(--red-brand), #d61c38); color: #fff; box-shadow: 0 4px 12px rgba(255, 42, 75, 0.3); }
+        .reward-item { display: flex; align-items: center; gap: 12px; padding: 13px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 14px; margin-bottom: 9px; }
+        .reward-item-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+        .reward-item-info { flex: 1; overflow: hidden; }
+        .reward-item-title { font-weight: 700; font-size: 13px; }
+        .reward-item-meta { font-size: 10.5px; color: var(--text-sub); margin-top: 3px; }
+        .reward-item-amt { font-weight: 800; font-size: 14px; flex-shrink: 0; }
+        .task-admin-row { padding: 13px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; margin-bottom: 9px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .task-admin-row:active { background: var(--glass-hover); transform: scale(0.99); }
         ::-webkit-scrollbar { width: 0; height: 0; }
     </style>
 </head>
@@ -686,12 +191,10 @@
         <div id="header-bal" class="header-bal-badge loading">Loading...</div>
     </header>
 
-    <!-- HOME -->
     <div id="view-home" class="view-section active">
         <div id="home-banner-wrapper" class="banner-wrapper">
             <div id="home-banner-slider" class="banner-slider"></div>
         </div>
-
         <h4 style="font-size: 12px; color: var(--text-sub); margin: 12px 0 10px 0; text-transform: uppercase; font-weight:700;">Available Tasks</h4>
         <div id="category-pill-row" class="category-scroll">
             <div class="category-pill active" data-cat="All" onclick="selectCategory('All')">All</div>
@@ -704,7 +207,6 @@
         </div>
     </div>
 
-    <!-- WALLET -->
     <div id="view-wallet" class="view-section">
         <div class="wallet-balance-card">
             <div class="refresh-icon-btn" onclick="refreshWalletBalance()">
@@ -712,17 +214,14 @@
             </div>
             <div class="wallet-balance-label">Total Wallet Balance</div>
             <div class="wallet-balance-amount" id="lbl-wallet-bal">₹0.00</div>
-            <button class="glass-btn primary" style="margin-top:10px;" onclick="openWithdrawSheet()">
-                <i class="fa-solid fa-wallet"></i> Instant Withdrawal
-            </button>
         </div>
 
-        <div class="upi-card" onclick="openUpiEditor()">
+        <div class="upi-card" onclick="openUpiSheet()">
             <div class="upi-card-left">
                 <div class="upi-icon-circle"><i class="fa-solid fa-link"></i></div>
                 <div style="overflow:hidden;">
                     <div class="upi-card-value" id="wallet-upi-display">Not linked</div>
-                    <div class="upi-card-sub">Tap to add/edit UPI ID</div>
+                    <div class="upi-card-sub">Tap to withdraw / edit UPI</div>
                 </div>
             </div>
             <i class="fa-solid fa-chevron-right" style="color:var(--text-sub)"></i>
@@ -738,11 +237,10 @@
         </div>
     </div>
 
-    <!-- QUICK PAY -->
     <div id="view-pay" class="view-section">
         <div class="search-box-wrapper">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="quickpay-search-input" class="glass-input" placeholder="Search name or enter UID..." oninput="handleQuickPaySearch()">
+            <input type="text" id="quickpay-search-input" class="glass-input" placeholder="Search by name or UID..." oninput="handleQuickPaySearch()">
         </div>
         <div id="quickpay-search-results"></div>
 
@@ -761,7 +259,6 @@
         </div>
     </div>
 
-    <!-- PROFILE -->
     <div id="view-profile" class="view-section">
         <div class="profile-hero">
             <div class="profile-avatar-wrap" id="prof-avatar-wrap">
@@ -778,7 +275,7 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-sub)"></i>
         </div>
         <div class="menu-list-link" onclick="openSubPage('page-leaderboard')">
-            <div><i class="fa-solid fa-trophy" style="color:gold; margin-right:10px;"></i> Top Earner Leaderboard</div>
+            <div><i class="fa-solid fa-trophy" style="color:gold; margin-right:10px;"></i> Leaderboard</div>
             <i class="fa-solid fa-chevron-right" style="color:var(--text-sub)"></i>
         </div>
         <div class="menu-list-link" onclick="openSubPage('page-payout-setup')">
@@ -804,7 +301,6 @@
     </nav>
 </div>
 
-<!-- TASK DETAIL PAGE -->
 <div id="page-task-detail" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-task-detail')"><i class="fa-solid fa-chevron-left"></i></div>
@@ -813,7 +309,6 @@
     <div id="task-detail-content"></div>
 </div>
 
-<!-- ADMIN USER DETAIL PAGE -->
 <div id="page-admin-user-detail" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-admin-user-detail')"><i class="fa-solid fa-chevron-left"></i></div>
@@ -822,41 +317,46 @@
     <div id="admin-user-detail-content"></div>
 </div>
 
-<!-- UPI EDITOR MODAL -->
-<div id="modal-upi-editor" class="glass-modal">
+<div id="page-admin-task-edit" class="full-sub-page">
+    <div class="sub-page-header">
+        <div class="back-circle-btn" onclick="closeSubPage('page-admin-task-edit')"><i class="fa-solid fa-chevron-left"></i></div>
+        <h3 style="font-size:16.5px; font-weight:800;">Edit Task</h3>
+    </div>
+    <div id="admin-task-edit-content"></div>
+</div>
+
+<div id="page-admin-code-edit" class="full-sub-page">
+    <div class="sub-page-header">
+        <div class="back-circle-btn" onclick="closeSubPage('page-admin-code-edit')"><i class="fa-solid fa-chevron-left"></i></div>
+        <h3 style="font-size:16.5px; font-weight:800;">Gift Code Details</h3>
+    </div>
+    <div id="admin-code-edit-content"></div>
+</div>
+
+<div id="modal-upi-sheet" class="glass-modal">
     <div class="modal-body">
-        <h3 style="font-size:15px; margin-bottom:14px;"><i class="fa-solid fa-link"></i> UPI ID Settings</h3>
-        <label style="font-size:11.5px; color:var(--text-sub); display:block; margin-bottom:6px;">Your UPI ID</label>
-        <input type="text" id="upi-editor-input" class="glass-input" placeholder="example@upi">
-        <div style="display:flex; gap:9px;">
-            <button class="glass-btn" onclick="closeModal('modal-upi-editor')">Cancel</button>
-            <button class="glass-btn primary" onclick="saveUpiFromEditor()">Save UPI</button>
+        <h3 style="font-size:15px; margin-bottom:16px;"><i class="fa-solid fa-link" style="color:var(--purple-accent);"></i> UPI & Withdrawal</h3>
+        <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:6px; text-transform:uppercase; font-weight:700;">Your UPI ID</label>
+        <input type="text" id="upi-sheet-input" class="glass-input" placeholder="example@upi">
+        <button class="glass-btn" onclick="saveUpiFromSheet()" style="margin-bottom:16px;"><i class="fa-solid fa-save"></i> Save UPI</button>
+
+        <div style="border-top:1px solid var(--glass-border); padding-top:16px; margin-top:8px;">
+            <div style="text-align:center;">
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:6px; text-transform:uppercase; font-weight:700;">Withdrawal Amount (₹)</label>
+                <input type="tel" inputmode="decimal" id="upi-sheet-amount" class="withdraw-quick-input" placeholder="0.00" autocomplete="off">
+                <div class="withdraw-limits">
+                    <span id="upi-sheet-min">Min: ₹0</span>
+                    <span id="upi-sheet-max">Max: ₹0</span>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; margin-top:12px;">
+                    <button class="glass-btn danger" style="width:auto; padding:12px 28px; border-radius:14px;" onclick="closeModal('modal-upi-sheet')"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                    <button class="glass-btn success" style="width:auto; padding:12px 28px; border-radius:14px;" onclick="submitWithdrawFromUpiSheet()"><i class="fa-solid fa-check"></i> Confirm</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- WITHDRAW SHEET MODAL -->
-<div id="modal-withdraw-sheet" class="glass-modal">
-    <div class="modal-body" style="text-align:center;">
-        <h3 style="font-size:15px; margin-bottom:14px; text-align:left;"><i class="fa-solid fa-wallet"></i> Withdraw Funds</h3>
-        <div style="text-align:left; padding:12px; background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.3); border-radius:12px; margin-bottom:14px;">
-            <div style="font-size:10.5px; color:var(--text-sub);">Withdrawing to:</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--purple-accent); margin-top:4px;" id="wd-upi-display">Not linked</div>
-        </div>
-        <label style="font-size:11px; color:var(--text-sub); display:block; text-align:left; margin-bottom:6px;">Enter Amount (₹)</label>
-        <input type="tel" inputmode="decimal" id="wd-amount-input" class="withdraw-quick-input" placeholder="0.00" autocomplete="off">
-        <div class="withdraw-limits">
-            <span id="wd-min-label">Min: ₹0</span>
-            <span id="wd-max-label">Max: ₹0</span>
-        </div>
-        <div style="display:flex; gap:14px; justify-content:center; margin-top:16px;">
-            <button class="glass-btn danger round" onclick="closeModal('modal-withdraw-sheet')" title="Cancel"><i class="fa-solid fa-xmark" style="font-size:18px;"></i></button>
-            <button class="glass-btn success round" onclick="submitWithdrawFromSheet()" title="Confirm"><i class="fa-solid fa-check" style="font-size:18px;"></i></button>
-        </div>
-    </div>
-</div>
-
-<!-- SUCCESS ANIMATION MODAL -->
 <div id="modal-success-anim" class="glass-modal">
     <div class="modal-body" style="text-align:center;">
         <div class="success-anim"><i class="fa-solid fa-check"></i></div>
@@ -866,7 +366,6 @@
     </div>
 </div>
 
-<!-- QUICK PAY CHAT -->
 <div id="page-quickpay-chat" class="chat-pay-page">
     <div class="chat-header">
         <div style="display:flex; align-items:center; gap:10px;">
@@ -898,7 +397,6 @@
     </div>
 </div>
 
-<!-- REFER HUB -->
 <div id="page-refer-hub" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-refer-hub')"><i class="fa-solid fa-chevron-left"></i></div>
@@ -911,11 +409,10 @@
     </div>
 </div>
 
-<!-- LEADERBOARD -->
 <div id="page-leaderboard" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-leaderboard')"><i class="fa-solid fa-chevron-left"></i></div>
-        <h3 style="font-size:16.5px; font-weight:800;">Top Wealth Leaderboard</h3>
+        <h3 style="font-size:16.5px; font-weight:800;">Leaderboard</h3>
     </div>
     <div id="leaderboard-rank-dock">
         <div class="glass-card" style="text-align:center; padding:30px; color:var(--text-sub);">
@@ -925,7 +422,6 @@
     </div>
 </div>
 
-<!-- PAYOUT SETUP -->
 <div id="page-payout-setup" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-payout-setup')"><i class="fa-solid fa-chevron-left"></i></div>
@@ -943,7 +439,6 @@
     </div>
 </div>
 
-<!-- HISTORY -->
 <div id="page-history" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-history')"><i class="fa-solid fa-chevron-left"></i></div>
@@ -952,11 +447,10 @@
     <div id="history-content-container"></div>
 </div>
 
-<!-- ADMIN PANEL -->
 <div id="page-admin-control-hub" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-admin-control-hub')"><i class="fa-solid fa-chevron-left"></i></div>
-        <h3 style="font-size:16.5px; font-weight:800; color:var(--red-brand);">Admin Control Core</h3>
+        <h3 style="font-size:16.5px; font-weight:800; color:var(--red-brand);">Admin Panel</h3>
     </div>
 
     <div id="admin-main-menu">
@@ -966,71 +460,33 @@
             <div class="admin-stat-card"><div class="label">Active Tasks</div><div class="value" id="stat-tasks" style="color:var(--green-accent);">-</div></div>
             <div class="admin-stat-card"><div class="label">Pending WD</div><div class="value" id="stat-pending" style="color:var(--yellow-accent);">-</div></div>
         </div>
-
         <h4 class="admin-section-title"><i class="fa-solid fa-sliders"></i> Control Modules</h4>
         <div class="admin-menu-grid">
-            <div class="admin-menu-btn" onclick="openAdminSection('registered_users')">
-                <i class="fa-solid fa-address-book" style="color:var(--green-accent);"></i><span>Users List</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('categories')">
-                <i class="fa-solid fa-tags" style="color:var(--purple-accent);"></i><span>Categories</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('tasks')">
-                <i class="fa-solid fa-list-check" style="color:var(--green-accent);"></i><span>Tasks</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('withdrawals')">
-                <i class="fa-solid fa-money-bill-transfer" style="color:var(--yellow-accent);"></i><span>Withdrawals</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('broadcast')">
-                <i class="fa-solid fa-bullhorn" style="color:var(--red-brand);"></i><span>Broadcast</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('vouchers')">
-                <i class="fa-solid fa-ticket" style="color:var(--purple-accent);"></i><span>Gift Codes</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('banners')">
-                <i class="fa-solid fa-images" style="color:var(--blue-accent);"></i><span>Banners</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('channels')">
-                <i class="fa-solid fa-tower-broadcast" style="color:var(--green-accent);"></i><span>Channels</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('gateways')">
-                <i class="fa-solid fa-credit-card" style="color:var(--yellow-accent);"></i><span>Gateways</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('settings')">
-                <i class="fa-solid fa-gears" style="color:var(--red-brand);"></i><span>Settings</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('bans')">
-                <i class="fa-solid fa-ban" style="color:#f87171;"></i><span>Ban Manager</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('admins')">
-                <i class="fa-solid fa-user-shield" style="color:var(--purple-accent);"></i><span>Sub-Admins</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('msg_user')">
-                <i class="fa-solid fa-comment-dots" style="color:var(--blue-accent);"></i><span>Message User</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('inline_customizer')">
-                <i class="fa-solid fa-palette" style="color:#ec4899;"></i><span>Inline Buttons</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('keyboards')">
-                <i class="fa-solid fa-keyboard" style="color:#06b6d4;"></i><span>Reply Keyboard</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('error_logs')">
-                <i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i><span>Error Logs</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('messages')">
-                <i class="fa-solid fa-message" style="color:#8b5cf6;"></i><span>Bot Messages</span>
-            </div>
-            <div class="admin-menu-btn" onclick="openAdminSection('transfer')">
-                <i class="fa-solid fa-crown" style="color:gold;"></i><span>Transfer Owner</span>
-            </div>
+            <div class="admin-menu-btn" onclick="openAdminSection('registered_users')"><i class="fa-solid fa-address-book" style="color:var(--green-accent);"></i><span>List</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('categories')"><i class="fa-solid fa-tags" style="color:var(--purple-accent);"></i><span>Categories</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('tasks')"><i class="fa-solid fa-list-check" style="color:var(--green-accent);"></i><span>Tasks</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('withdrawals')"><i class="fa-solid fa-money-bill-transfer" style="color:var(--yellow-accent);"></i><span>Withdrawals</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('broadcast')"><i class="fa-solid fa-bullhorn" style="color:var(--red-brand);"></i><span>Broadcast</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('vouchers')"><i class="fa-solid fa-ticket" style="color:var(--purple-accent);"></i><span>Gift Codes</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('banners')"><i class="fa-solid fa-images" style="color:var(--blue-accent);"></i><span>Banners</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('channels')"><i class="fa-solid fa-tower-broadcast" style="color:var(--green-accent);"></i><span>Channels</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('gateways')"><i class="fa-solid fa-credit-card" style="color:var(--yellow-accent);"></i><span>Gateways</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('settings')"><i class="fa-solid fa-gears" style="color:var(--red-brand);"></i><span>Settings</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('bans')"><i class="fa-solid fa-ban" style="color:#f87171;"></i><span>Ban Manager</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('admins')"><i class="fa-solid fa-user-shield" style="color:var(--purple-accent);"></i><span>Sub-Admins</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('msg_user')"><i class="fa-solid fa-comment-dots" style="color:var(--blue-accent);"></i><span>Message User</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('inline_customizer')"><i class="fa-solid fa-palette" style="color:#ec4899;"></i><span>Inline Buttons</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('keyboards')"><i class="fa-solid fa-keyboard" style="color:#06b6d4;"></i><span>Reply Keyboard</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('error_logs')"><i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i><span>Error Logs</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('messages')"><i class="fa-solid fa-message" style="color:#8b5cf6;"></i><span>Bot Messages</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('transfer')"><i class="fa-solid fa-crown" style="color:gold;"></i><span>Transfer Owner</span></div>
         </div>
     </div>
 
-    <!-- REGISTERED USERS -->
     <div id="admin-section-registered_users" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-address-book"></i> Users List</h3>
+            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-address-book"></i> List</h3>
         </div>
         <div class="glass-card" style="padding:12px;">
             <div class="search-box-wrapper" style="margin-bottom:0;">
@@ -1056,7 +512,6 @@
         </div>
     </div>
 
-    <!-- CATEGORIES -->
     <div id="admin-section-categories" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1073,7 +528,6 @@
         </div>
     </div>
 
-    <!-- TASKS -->
     <div id="admin-section-tasks" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1086,9 +540,7 @@
             <input type="url" id="admin-task-url" class="glass-input" placeholder="Task URL">
             <input type="tel" inputmode="decimal" id="admin-task-amt" class="glass-input" placeholder="Reward Amount (₹)">
             <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Category</label>
-            <select id="admin-task-category" class="glass-input">
-                <option value="">-- No Category --</option>
-            </select>
+            <select id="admin-task-category" class="glass-input"><option value="">-- No Category --</option></select>
             <button class="glass-btn primary" onclick="adminCreateTask()"><i class="fa-solid fa-plus"></i> Deploy Task</button>
         </div>
         <div class="glass-card">
@@ -1097,7 +549,6 @@
         </div>
     </div>
 
-    <!-- WITHDRAWALS -->
     <div id="admin-section-withdrawals" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1108,13 +559,10 @@
                 <span style="font-size:13px; font-weight:700;">Pending Requests</span>
                 <button class="glass-btn" style="width:auto; padding:6px 12px; font-size:11px;" onclick="loadPendingWithdrawals()"><i class="fa-solid fa-refresh"></i></button>
             </div>
-            <div id="admin-withdrawals-list">
-                <p style="font-size:12px; color:var(--text-sub); text-align:center; padding:14px;">Click refresh to load</p>
-            </div>
+            <div id="admin-withdrawals-list"><p style="font-size:12px; color:var(--text-sub); text-align:center; padding:14px;">Click refresh to load</p></div>
         </div>
     </div>
 
-    <!-- BROADCAST -->
     <div id="admin-section-broadcast" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1127,7 +575,6 @@
         </div>
     </div>
 
-    <!-- VOUCHERS -->
     <div id="admin-section-vouchers" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1146,7 +593,6 @@
         </div>
     </div>
 
-    <!-- BANNERS -->
     <div id="admin-section-banners" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1166,7 +612,6 @@
         </div>
     </div>
 
-    <!-- CHANNELS -->
     <div id="admin-section-channels" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1185,7 +630,6 @@
         </div>
     </div>
 
-    <!-- GATEWAYS -->
     <div id="admin-section-gateways" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1194,10 +638,7 @@
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">➕ Add Custom Gateway</h4>
             <input type="text" id="admin-gw-name" class="glass-input" placeholder="Gateway Name (e.g. paytm)">
-            <select id="admin-gw-type" class="glass-input">
-                <option value="UPI">UPI</option>
-                <option value="Wallet">Wallet</option>
-            </select>
+            <select id="admin-gw-type" class="glass-input"><option value="UPI">UPI</option><option value="Wallet">Wallet</option></select>
             <input type="url" id="admin-gw-url" class="glass-input" placeholder="API URL (with {upi}/{amount})">
             <button class="glass-btn primary" onclick="adminAddGateway()"><i class="fa-solid fa-plus"></i> Add Gateway</button>
         </div>
@@ -1207,7 +648,6 @@
         </div>
     </div>
 
-    <!-- SETTINGS -->
     <div id="admin-section-settings" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1234,7 +674,6 @@
         </div>
     </div>
 
-    <!-- BANS -->
     <div id="admin-section-bans" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1256,7 +695,6 @@
         </div>
     </div>
 
-    <!-- ADMINS -->
     <div id="admin-section-admins" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1273,7 +711,6 @@
         </div>
     </div>
 
-    <!-- MESSAGE USER -->
     <div id="admin-section-msg_user" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1287,27 +724,27 @@
         </div>
     </div>
 
-    <!-- INLINE BUTTONS -->
     <div id="admin-section-inline_customizer" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
             <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-palette"></i> Inline Buttons</h3>
         </div>
         <div class="glass-card">
-            <h4 style="font-size:13px; margin-bottom:10px;">🎨 Dynamic Inline Button Customizer</h4>
+            <h4 style="font-size:13px; margin-bottom:6px;">🎨 Inline Button Customizer</h4>
+            <p style="font-size:11px; color:var(--text-sub); margin-bottom:12px;"><i class="fa-solid fa-hand-pointer"></i> Tap any button to edit</p>
             <div id="admin-inline-buttons-list"><p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p></div>
             <button class="glass-btn warning" style="margin-top:12px;" onclick="adminResetAllInline()"><i class="fa-solid fa-rotate-left"></i> Reset All to Default</button>
         </div>
     </div>
 
-    <!-- KEYBOARDS -->
     <div id="admin-section-keyboards" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
             <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-keyboard"></i> Reply Keyboard</h3>
         </div>
         <div class="glass-card">
-            <h4 style="font-size:13px; margin-bottom:10px;">⌨️ Current Layout</h4>
+            <h4 style="font-size:13px; margin-bottom:6px;">⌨️ Current Layout</h4>
+            <p style="font-size:11px; color:var(--text-sub); margin-bottom:12px;"><i class="fa-solid fa-hand-pointer"></i> Tap any button to edit / move / style</p>
             <div id="admin-keyboard-layout-view"><p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p></div>
             <button class="glass-btn primary" style="margin-top:12px;" onclick="adminPreviewKeyboard()"><i class="fa-solid fa-eye"></i> Preview Live Keyboard</button>
             <button class="glass-btn warning" style="margin-top:8px;" onclick="adminToggleKeyboardLayout()"><i class="fa-solid fa-arrows-rotate"></i> Toggle Layout Mode</button>
@@ -1316,7 +753,6 @@
         <div id="admin-keyboard-editor"></div>
     </div>
 
-    <!-- ERROR LOGS -->
     <div id="admin-section-error_logs" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1332,7 +768,6 @@
         </div>
     </div>
 
-    <!-- BOT MESSAGES -->
     <div id="admin-section-messages" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1367,7 +802,6 @@
         </div>
     </div>
 
-    <!-- TRANSFER -->
     <div id="admin-section-transfer" class="admin-section">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
             <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
@@ -1383,19 +817,6 @@
     </div>
 </div>
 
-<!-- MODAL: NEW PAY -->
-<div id="modal-new-pay" class="glass-modal">
-    <div class="modal-body">
-        <h3 style="font-size:15px; margin-bottom:14px;"><i class="fa-solid fa-user-plus"></i> New Payment</h3>
-        <input type="tel" inputmode="numeric" id="new-pay-uid" class="glass-input" placeholder="Recipient UID">
-        <input type="text" id="new-pay-name" class="glass-input" placeholder="Contact Name (Optional)">
-        <div style="display:flex; gap:9px;">
-            <button class="glass-btn" onclick="closeModal('modal-new-pay')">Cancel</button>
-            <button class="glass-btn primary" onclick="submitNewPayPrompt()">Continue</button>
-        </div>
-    </div>
-</div>
-
 <div id="modal-confirm" class="glass-modal">
     <div class="modal-body">
         <h3 style="font-size:15px; margin-bottom:12px;" id="confirm-title">Confirm</h3>
@@ -1407,20 +828,12 @@
     </div>
 </div>
 
-<!-- Hidden file input for task submission -->
 <input type="file" id="task-proof-input" accept="image/*" style="display:none;">
 
 <script>
-    /**
-     * ============================================================
-     *  EXTRA EARN MINI APP - Premium JavaScript
-     * ============================================================
-     */
     const ENGINE_API_ENDPOINT = window.location.origin;
-
     const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    tg.ready(); tg.expand();
     if (tg.setHeaderColor) tg.setHeaderColor('#000000');
     if (tg.setBackgroundColor) tg.setBackgroundColor('#000000');
 
@@ -1431,11 +844,10 @@
     const sessionUsername = user?.username || null;
 
     if (!sessionUserUid) {
-        document.body.innerHTML = '<div style="color:white; text-align:center; padding:40px; font-family:sans-serif;">Error: Please open via Telegram.</div>';
+        document.body.innerHTML = '<div style="color:white; text-align:center; padding:40px;">Error: Please open via Telegram.</div>';
         throw new Error("No Telegram user ID");
     }
 
-    // ==================== STATE ====================
     let isRealAdmin = false;
     let isOwnerUser = false;
     let allCategories = ['All'];
@@ -1452,14 +864,18 @@
     let regUsersHasMore = false;
     let currentDetailUserId = null;
     let userProfileCache = {};
+    let currentEditTaskId = null;
+    let currentEditCodeId = null;
+    let globalMinWithdraw = 1;
+    let globalMaxWithdraw = 500;
+    let historyActiveTab = 'rewards';
+    let allVouchersCache = [];
 
-    // ==================== HELPERS ====================
     function sanitizeText(str) {
         const temp = document.createElement('div');
         temp.textContent = str || '';
         return temp.innerHTML;
     }
-
     function showToast(msg, color = '#10b981') {
         const el = document.createElement('div');
         el.style.cssText = `position:fixed;top:80px;left:50%;transform:translateX(-50%);background:${color};color:white;padding:11px 22px;border-radius:14px;font-weight:700;font-size:13px;z-index:99999;box-shadow:0 8px 25px rgba(0,0,0,0.5);max-width:90%;text-align:center;transition:opacity 0.3s;`;
@@ -1468,7 +884,6 @@
         setTimeout(() => { el.style.opacity = '0'; }, 1800);
         setTimeout(() => el.remove(), 2300);
     }
-
     function showConfirm(title, msg, onYes) {
         document.getElementById('confirm-title').innerText = title;
         document.getElementById('confirm-msg').innerText = msg;
@@ -1476,14 +891,10 @@
         btn.onclick = () => { closeModal('modal-confirm'); onYes(); };
         openModal('modal-confirm');
     }
-
     function openModal(id) { document.getElementById(id).classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
     function openSubPage(id) {
-        if (id === 'page-admin-control-hub' && !isRealAdmin) {
-            showToast('⛔ Access Denied', '#ef4444');
-            return;
-        }
+        if (id === 'page-admin-control-hub' && !isRealAdmin) { showToast('⛔ Access Denied', '#ef4444'); return; }
         document.getElementById(id).classList.add('active');
         if (id === 'page-admin-control-hub') loadAdminStats();
         if (id === 'page-history') loadHistoryPage();
@@ -1491,29 +902,32 @@
         if (id === 'page-leaderboard') loadLeaderboard();
     }
     function closeSubPage(id) { document.getElementById(id).classList.remove('active'); }
+    function copyUserUID() { navigator.clipboard.writeText(String(sessionUserUid)); showToast('UID Copied!', '#3b82f6'); }
+    function copyReferLink() { navigator.clipboard.writeText(document.getElementById('txt-refer-link-box').value); showToast('Referral link copied!', '#3b82f6'); }
 
-    function copyUserUID() {
-        navigator.clipboard.writeText(String(sessionUserUid));
-        showToast('UID Copied!', '#3b82f6');
+    function cacheUserProfile(uid, name, photo) {
+        if (!uid) return;
+        userProfileCache[uid] = { name: name || 'User', photo: photo || null };
     }
-    function copyReferLink() {
-        navigator.clipboard.writeText(document.getElementById('txt-refer-link-box').value);
-        showToast('Referral link copied!', '#3b82f6');
+    function getUserAvatarHTML(uid, name, size = 46) {
+        const cached = userProfileCache[uid];
+        const initial = sanitizeText((name || cached?.name || 'U').charAt(0).toUpperCase());
+        const photo = cached?.photo;
+        if (photo) {
+            return `<img src="${photo}" style="width:${size}px; height:${size}px; border-radius:50%; object-fit:cover;" onerror="this.outerHTML='<div style=\\'width:${size}px;height:${size}px;border-radius:50%;background:linear-gradient(135deg,var(--blue-accent),var(--red-brand));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:${Math.floor(size*0.4)}px;\\'>${initial}</div>'">`;
+        }
+        return `<div style="width:${size}px; height:${size}px; border-radius:50%; background:linear-gradient(135deg,var(--blue-accent),var(--red-brand)); display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; font-size:${Math.floor(size*0.4)}px;">${initial}</div>`;
     }
 
-    // ==================== BALANCE COUNTER ANIMATION ====================
     let currentDisplayedBalance = 0;
     let balanceAnimationId = null;
-
     function animateBalanceTo(targetValue, duration = 900) {
         const start = currentDisplayedBalance;
         const end = Number(targetValue) || 0;
         if (balanceAnimationId) cancelAnimationFrame(balanceAnimationId);
-
         const startTime = performance.now();
         const wallet = document.getElementById('lbl-wallet-bal');
         const header = document.getElementById('header-bal');
-
         function tick(now) {
             const elapsed = now - startTime;
             const progress = Math.min(elapsed / duration, 1);
@@ -1523,9 +937,8 @@
             if (wallet) wallet.innerText = formatted;
             if (header) header.innerText = formatted;
             currentDisplayedBalance = current;
-            if (progress < 1) {
-                balanceAnimationId = requestAnimationFrame(tick);
-            } else {
+            if (progress < 1) balanceAnimationId = requestAnimationFrame(tick);
+            else {
                 currentDisplayedBalance = end;
                 if (wallet) wallet.innerText = '₹' + end.toFixed(2);
                 if (header) header.innerText = '₹' + end.toFixed(2);
@@ -1533,7 +946,6 @@
         }
         balanceAnimationId = requestAnimationFrame(tick);
     }
-
     function setBalanceInstant(amount) {
         currentDisplayedBalance = Number(amount) || 0;
         const formatted = '₹' + currentDisplayedBalance.toFixed(2);
@@ -1542,28 +954,18 @@
         if (header) header.innerText = formatted;
         if (wallet) wallet.innerText = formatted;
     }
-
     function setBalanceLoading() {
         const header = document.getElementById('header-bal');
-        if (header) {
-            header.classList.add('loading');
-            header.innerText = 'Loading...';
-        }
+        if (header) { header.classList.add('loading'); header.innerText = 'Loading...'; }
     }
-
     async function refreshWalletBalance() {
         const btn = document.querySelector('.refresh-icon-btn');
         if (btn) btn.classList.add('spinning');
-        try {
-            await fetchUserData(true);
-            showToast('Balance refreshed!', '#10b981');
-        } catch(e) {
-            showToast('Refresh failed', '#ef4444');
-        }
+        try { await fetchUserData(true); showToast('Balance refreshed!', '#10b981'); }
+        catch(e) { showToast('Refresh failed', '#ef4444'); }
         setTimeout(() => { if (btn) btn.classList.remove('spinning'); }, 800);
     }
 
-    // ==================== BOOT ====================
     (function instantBoot() {
         try {
             const cachedBal = localStorage.getItem('cached_balance_' + sessionUserUid);
@@ -1576,63 +978,66 @@
         document.getElementById('prof-uid-string').innerText = sessionUserUid;
         document.getElementById('prof-name-node').innerText = sessionUserName;
         document.getElementById('txt-refer-link-box').value = `https://t.me/ExtraEarnBot?start=${sessionUserUid}`;
-
         loadProfileAvatar();
-
         try {
             quickPayContacts = JSON.parse(localStorage.getItem('quickpay_contacts') || '[]');
             quickPayThreads = JSON.parse(localStorage.getItem('quickpay_threads') || '{}');
             blockedUsersList = JSON.parse(localStorage.getItem('blocked_users_list') || '[]');
+            userProfileCache = JSON.parse(localStorage.getItem('user_profile_cache') || '{}');
         } catch(e) {}
-
+        if (sessionUserPhoto) {
+            cacheUserProfile(sessionUserUid, sessionUserName, sessionUserPhoto);
+            saveProfileCache();
+        }
         renderQuickPayPeopleGrid();
         renderQuickPayTransactionHistory();
-
         await Promise.all([
             loadBannersFromDB(),
             loadCategoriesFromDB(),
             loadTasksFromDB(),
-            checkAdminAccess()
+            checkAdminAccess(),
+            saveProfilePicToDB()
         ]);
-
         fetchUserData();
     });
 
+    async function saveProfilePicToDB() {
+        if (!sessionUserPhoto) return;
+        try {
+            await fetch(`${ENGINE_API_ENDPOINT}/api/mini-app/save-profile-pic`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: sessionUserUid, photoUrl: sessionUserPhoto, name: sessionUserName, username: sessionUsername })
+            });
+        } catch(e) { console.warn('Profile pic save failed', e); }
+    }
+    function saveProfileCache() {
+        try { localStorage.setItem('user_profile_cache', JSON.stringify(userProfileCache)); } catch(e) {}
+    }
     function loadProfileAvatar() {
         const img = document.getElementById('prof-avatar-node');
         const wrap = document.getElementById('prof-avatar-wrap');
         if (!img || !wrap) return;
-
         if (sessionUserPhoto) {
             img.onload = () => { img.style.display = 'block'; };
             img.onerror = () => { img.style.display = 'none'; renderInitialAvatar(); };
-            img.crossOrigin = 'anonymous';
             img.src = sessionUserPhoto;
             setTimeout(() => {
-                if (!img.complete || img.naturalWidth === 0) {
-                    img.style.display = 'none';
-                    renderInitialAvatar();
-                }
+                if (!img.complete || img.naturalWidth === 0) { img.style.display = 'none'; renderInitialAvatar(); }
             }, 2000);
-        } else {
-            img.style.display = 'none';
-            renderInitialAvatar();
-        }
+        } else { img.style.display = 'none'; renderInitialAvatar(); }
     }
-
-    function handleAvatarError() { 
+    function handleAvatarError() {
         const img = document.getElementById('prof-avatar-node');
         if (img) img.style.display = 'none';
-        renderInitialAvatar(); 
+        renderInitialAvatar();
     }
-
     function renderInitialAvatar() {
         const wrap = document.getElementById('prof-avatar-wrap');
         if (!wrap) return;
         const initial = sanitizeText((sessionUserName || 'U').charAt(0).toUpperCase());
         wrap.innerHTML = `<div class="profile-avatar-fallback">${initial}</div>`;
     }
-
     async function fetchUserData(animate = false) {
         if (!sessionUserUid) return;
         try {
@@ -1645,20 +1050,17 @@
                 const bal = Number(data.user.balance || 0);
                 animateBalanceTo(bal);
                 if (data.user.name) document.getElementById('prof-name-node').innerText = data.user.name;
-                
                 const upiDisplay = document.getElementById('wallet-upi-display');
                 if (upiDisplay) {
                     const upiVal = data.user.upi && data.user.upi !== 'not_linked' ? data.user.upi : 'Not linked';
                     upiDisplay.innerText = upiVal;
                 }
-                
                 const nameNode = document.getElementById('prof-name-node');
                 if (nameNode && data.user.verified) {
                     if (!nameNode.querySelector('.blue-tick-badge')) {
                         nameNode.innerHTML += ' <span class="blue-tick-badge"><i class="fa-solid fa-check"></i></span>';
                     }
                 }
-                
                 try {
                     localStorage.setItem('cached_balance_' + sessionUserUid, String(bal));
                     localStorage.setItem('cached_name_' + sessionUserUid, data.user.name || '');
@@ -1671,33 +1073,20 @@
         }
     }
 
-    // ==================== BANNERS ====================
     async function loadBannersFromDB() {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/banners`);
             const r = await res.json();
-            if (r.success && r.banners) {
-                appBanners = r.banners;
-                renderBannersOnHome();
-                if (isRealAdmin) renderAdminBannerList();
-            } else {
-                appBanners = [];
-                renderBannersOnHome();
-            }
-        } catch (e) {
-            appBanners = [];
+            appBanners = (r.success && r.banners) ? r.banners : [];
             renderBannersOnHome();
-        }
+            if (isRealAdmin) renderAdminBannerList();
+        } catch (e) { appBanners = []; renderBannersOnHome(); }
     }
-
     function renderBannersOnHome() {
         const wrapper = document.getElementById('home-banner-wrapper');
         const slider = document.getElementById('home-banner-slider');
         if (!wrapper || !slider) return;
-        if (!appBanners || appBanners.length === 0) {
-            wrapper.style.display = 'none';
-            return;
-        }
+        if (!appBanners || appBanners.length === 0) { wrapper.style.display = 'none'; return; }
         wrapper.style.display = 'block';
         slider.innerHTML = '';
         appBanners.forEach(b => {
@@ -1711,7 +1100,6 @@
             slider.appendChild(item);
         });
     }
-
     function renderAdminBannerList() {
         const container = document.getElementById('adm-banner-list-container');
         if (!container) return;
@@ -1737,21 +1125,18 @@
             container.appendChild(row);
         });
     }
-
     function addNewBannerSubmit() {
         const fileInput = document.getElementById('adm-banner-file-input');
         const linkInput = document.getElementById('adm-banner-link-input');
         const file = fileInput.files[0];
         if (!file) return showToast('Select a banner image', '#ef4444');
-
         const reader = new FileReader();
         reader.onload = async function(e) {
             const imageData = e.target.result;
             const link = linkInput.value.trim();
             try {
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/banners`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid, imageData, link })
                 });
                 const r = await res.json();
@@ -1765,7 +1150,6 @@
         };
         reader.readAsDataURL(file);
     }
-
     function removeBannerItem(bannerId) {
         showConfirm('Delete Banner', 'Delete this banner?', async () => {
             try {
@@ -1780,21 +1164,14 @@
         });
     }
 
-    // ==================== CATEGORIES ====================
     async function loadCategoriesFromDB() {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/categories`);
             const r = await res.json();
-            if (r.success && r.categories) {
-                allCategories = r.categories;
-                renderCategoryPills();
-            }
-        } catch (e) {
-            allCategories = ['All'];
-            renderCategoryPills();
-        }
+            allCategories = (r.success && r.categories) ? r.categories : ['All'];
+        } catch (e) { allCategories = ['All']; }
+        renderCategoryPills();
     }
-
     function renderCategoryPills() {
         const row = document.getElementById('category-pill-row');
         if (!row) return;
@@ -1808,41 +1185,28 @@
             row.appendChild(pill);
         });
     }
-
     function selectCategory(cat) {
         selectedCategory = cat;
-        document.querySelectorAll('.category-pill').forEach(p => {
-            p.classList.toggle('active', p.dataset.cat === cat);
-        });
+        document.querySelectorAll('.category-pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
         renderTasksList();
     }
 
-    // ==================== TASKS ====================
     async function loadTasksFromDB() {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/tasks`);
             const r = await res.json();
-            if (r.success && r.tasks) {
-                allTasksCache = r.tasks;
-            } else {
-                allTasksCache = [];
-            }
-        } catch (e) {
-            allTasksCache = [];
-        }
+            allTasksCache = (r.success && r.tasks) ? r.tasks : [];
+        } catch (e) { allTasksCache = []; }
         renderTasksList();
     }
-
     function renderTasksList() {
         const container = document.getElementById('home-tasks-container');
         if (!container) return;
-
         let filtered = allTasksCache.filter(t => t.active !== false);
         filtered = filtered.filter(t => !t.targetUserId || t.targetUserId === sessionUserUid);
         if (selectedCategory && selectedCategory !== 'All') {
             filtered = filtered.filter(t => t.category === selectedCategory);
         }
-
         if (filtered.length === 0) {
             container.innerHTML = `
                 <div class="glass-card" style="text-align: center; color: var(--text-sub); padding: 30px;">
@@ -1852,7 +1216,6 @@
             `;
             return;
         }
-
         container.innerHTML = '';
         filtered.forEach(task => {
             const item = document.createElement('div');
@@ -1865,11 +1228,9 @@
             container.appendChild(item);
         });
     }
-
     function openTaskDetail(taskId) {
         const task = allTasksCache.find(t => String(t.id) === String(taskId));
         if (!task) return showToast('Task not found', '#ef4444');
-
         const container = document.getElementById('task-detail-content');
         container.innerHTML = `
             <div class="glass-card">
@@ -1889,9 +1250,7 @@
         `;
         openSubPage('page-task-detail');
     }
-
     let currentSubmittingTaskId = null;
-
     function openTaskProofGallery(taskId) {
         currentSubmittingTaskId = taskId;
         const input = document.getElementById('task-proof-input');
@@ -1899,27 +1258,18 @@
         input.onchange = handleTaskProofUpload;
         input.click();
     }
-
     async function handleTaskProofUpload(event) {
         const file = event.target.files[0];
-        if (!file) return;
-        if (!currentSubmittingTaskId) return;
-
+        if (!file || !currentSubmittingTaskId) return;
         const statusEl = document.getElementById('task-submit-status');
         statusEl.innerHTML = '<div class="glass-card" style="text-align:center;"><i class="fa-solid fa-spinner fa-spin"></i> Uploading proof...</div>';
-
         const reader = new FileReader();
         reader.onload = async function(e) {
             const imageData = e.target.result;
             try {
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/mini-app/submit-task-proof`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        userId: sessionUserUid,
-                        taskId: currentSubmittingTaskId,
-                        imageData
-                    })
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: sessionUserUid, taskId: currentSubmittingTaskId, imageData })
                 });
                 const r = await res.json();
                 if (r.success) {
@@ -1937,7 +1287,6 @@
         reader.readAsDataURL(file);
     }
 
-    // ==================== ADMIN ACCESS ====================
     async function checkAdminAccess() {
         try {
             const ctrl = new AbortController();
@@ -1945,7 +1294,6 @@
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/check-access?userId=${sessionUserUid}`, { signal: ctrl.signal });
             clearTimeout(timeout);
             const data = await res.json();
-
             if (data.success && data.isAdmin) {
                 isRealAdmin = true;
                 isOwnerUser = !!data.isOwner;
@@ -1960,13 +1308,11 @@
                 } catch(e) {}
                 renderAdminBannerList();
             } else {
-                isRealAdmin = false;
-                isOwnerUser = false;
+                isRealAdmin = false; isOwnerUser = false;
                 document.getElementById('admin-terminal-btn').style.display = 'none';
                 try { localStorage.removeItem('cached_isAdmin_' + sessionUserUid); } catch(e) {}
             }
         } catch (err) {
-            console.error("Admin access check failed:", err);
             try {
                 const cachedAdmin = localStorage.getItem('cached_isAdmin_' + sessionUserUid);
                 if (cachedAdmin === 'true') {
@@ -1982,15 +1328,12 @@
         }
     }
 
-    // ==================== QUICK PAY (GPAY STYLE) ====================
     function renderQuickPayPeopleGrid(filterQuery = '') {
         const container = document.getElementById('quickpay-people-container');
         if (!container) return;
         container.innerHTML = '';
-        const filtered = quickPayContacts.filter(c =>
-            (c.name || '').toLowerCase().includes(filterQuery.toLowerCase()) ||
-            String(c.uid).includes(filterQuery)
-        );
+        const ownContacts = quickPayContacts.filter(c => String(c.ownerUid) === String(sessionUserUid));
+        const filtered = ownContacts.filter(c => (c.name || '').toLowerCase().includes(filterQuery.toLowerCase()) || String(c.uid).includes(filterQuery));
         if (filtered.length === 0) {
             container.innerHTML = `<div style="grid-column: span 4; font-size:11.5px; color:var(--text-sub); padding:10px 0; text-align:center;">No recent contacts.</div>`;
             return;
@@ -2008,7 +1351,6 @@
             container.appendChild(item);
         });
     }
-
     function renderQuickPayTransactionHistory() {
         const container = document.getElementById('quickpay-tx-history-list');
         if (!container) return;
@@ -2031,50 +1373,43 @@
             container.appendChild(item);
         });
     }
-
     async function handleQuickPaySearch() {
         const q = document.getElementById('quickpay-search-input').value.trim();
         const resultsDiv = document.getElementById('quickpay-search-results');
         const defaultSection = document.getElementById('quickpay-default-section');
-
-        if (!q) {
-            resultsDiv.innerHTML = '';
-            defaultSection.style.display = 'block';
-            return;
-        }
-
+        if (!q) { resultsDiv.innerHTML = ''; defaultSection.style.display = 'block'; return; }
         defaultSection.style.display = 'none';
-
         const isNumeric = /^\d+$/.test(q);
         let matchedUsers = [];
-
         if (isNumeric) {
             try {
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/user/${q}`);
                 const r = await res.json();
                 if (r.success && r.user && r.user.name && r.user.name !== 'Unknown') {
-                    matchedUsers.push({ id: r.user.id, name: r.user.name });
+                    matchedUsers.push({ id: r.user.id, name: r.user.name, photo: userProfileCache[r.user.id]?.photo });
                 }
             } catch(e) {}
         } else {
             const lower = q.toLowerCase();
-            matchedUsers = regUsersCache.filter(u => 
-                (u.name || '').toLowerCase().includes(lower)
-            ).slice(0, 10);
-
+            const allCached = Object.entries(userProfileCache).filter(([uid, data]) => data.name && data.name.toLowerCase().includes(lower));
+            allCached.slice(0, 15).forEach(([uid, data]) => matchedUsers.push({ id: uid, name: data.name, photo: data.photo }));
+            regUsersCache.forEach(u => {
+                if ((u.name || '').toLowerCase().includes(lower) && !matchedUsers.find(m => String(m.id) === String(u.id))) {
+                    matchedUsers.push({ id: u.id, name: u.name, photo: userProfileCache[u.id]?.photo });
+                }
+            });
             if (matchedUsers.length === 0) {
                 try {
                     const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/users/list?adminId=${sessionUserUid}&page=0&limit=50`);
                     const r = await res.json();
                     if (r.success && r.users) {
-                        matchedUsers = r.users.filter(u => 
-                            (u.name || '').toLowerCase().includes(lower)
-                        ).slice(0, 10);
+                        r.users.filter(u => (u.name || '').toLowerCase().includes(lower)).slice(0, 10).forEach(u => {
+                            matchedUsers.push({ id: u.id, name: u.name, photo: userProfileCache[u.id]?.photo });
+                        });
                     }
                 } catch(e) {}
             }
         }
-
         if (matchedUsers.length === 0) {
             resultsDiv.innerHTML = `<div class="glass-card" style="text-align:center; padding:22px; color:var(--text-sub); font-size:12.5px;">
                 <i class="fa-solid fa-user-slash" style="font-size:24px; margin-bottom:8px; opacity:0.4;"></i>
@@ -2083,15 +1418,13 @@
             </div>`;
             return;
         }
-
         resultsDiv.innerHTML = '';
         matchedUsers.forEach(u => {
             const item = document.createElement('div');
             item.className = 'gpay-search-result';
-            item.onclick = () => openQuickPayChat({ uid: u.id, name: u.name });
-            const initial = sanitizeText((u.name || 'U').charAt(0).toUpperCase());
+            item.onclick = () => openQuickPayChat({ uid: u.id, name: u.name, photo: u.photo });
             item.innerHTML = `
-                <div class="gpay-avatar">${initial}</div>
+                ${getUserAvatarHTML(u.id, u.name, 46)}
                 <div style="flex:1;">
                     <div style="font-weight:700; font-size:13.5px;">${sanitizeText(u.name)}</div>
                     <div style="font-size:10.5px; color:var(--text-sub);">UID: ${u.id}</div>
@@ -2101,37 +1434,16 @@
             resultsDiv.appendChild(item);
         });
     }
-
-    function openNewPayPrompt() {
-        document.getElementById('new-pay-uid').value = '';
-        document.getElementById('new-pay-name').value = '';
-        openModal('modal-new-pay');
-    }
-
-    function submitNewPayPrompt() {
-        const uid = document.getElementById('new-pay-uid').value.trim();
-        const name = document.getElementById('new-pay-name').value.trim() || `User ${uid}`;
-        if (!uid) return showToast('Please enter a valid UID', '#ef4444');
-        const contactObj = { uid, name };
-        if (!quickPayContacts.some(c => c.uid === uid)) {
-            quickPayContacts.push(contactObj);
-            localStorage.setItem('quickpay_contacts', JSON.stringify(quickPayContacts));
-            renderQuickPayPeopleGrid();
-        }
-        closeModal('modal-new-pay');
-        openQuickPayChat(contactObj);
-    }
-
     function openQuickPayChat(contact) {
         currentActiveChatContact = contact;
         document.getElementById('chat-user-title').innerText = contact.name;
         document.getElementById('chat-user-uid').innerText = `UID: ${contact.uid}`;
-        
         const avatarDiv = document.getElementById('chat-user-avatar');
         const avatarImg = document.getElementById('chat-user-avatar-img');
         const cached = userProfileCache[contact.uid];
-        if (cached && cached.photo) {
-            avatarImg.src = cached.photo;
+        const photo = contact.photo || cached?.photo;
+        if (photo) {
+            avatarImg.src = photo;
             avatarImg.style.display = 'block';
             avatarDiv.style.display = 'none';
         } else {
@@ -2139,17 +1451,14 @@
             avatarImg.style.display = 'none';
             avatarDiv.innerText = (contact.name || 'U').charAt(0).toUpperCase();
         }
-        
         updateBlockStatusUI();
         renderChatThread();
         document.getElementById('page-quickpay-chat').classList.add('active');
     }
-
     function closeQuickPayChat() {
         document.getElementById('page-quickpay-chat').classList.remove('active');
         currentActiveChatContact = null;
     }
-
     function updateBlockStatusUI() {
         if (!currentActiveChatContact) return;
         const isBlocked = blockedUsersList.includes(currentActiveChatContact.uid);
@@ -2170,7 +1479,6 @@
             footerControls.style.pointerEvents = 'auto';
         }
     }
-
     function toggleBlockUser() {
         if (!currentActiveChatContact) return;
         const uid = currentActiveChatContact.uid;
@@ -2188,7 +1496,6 @@
             showToast(`Blocked ${currentActiveChatContact.name}`, '#ef4444');
         });
     }
-
     function renderChatThread() {
         if (!currentActiveChatContact) return;
         const container = document.getElementById('chat-messages-container');
@@ -2213,7 +1520,6 @@
         });
         container.scrollTop = container.scrollHeight;
     }
-
     function sendChatMessageSubmit() {
         if (!currentActiveChatContact) return;
         if (blockedUsersList.includes(currentActiveChatContact.uid)) return showToast('User is blocked', '#ef4444');
@@ -2227,7 +1533,6 @@
         txtInput.value = '';
         renderChatThread();
     }
-
     async function submitQuickPayTransfer() {
         if (!currentActiveChatContact) return;
         if (blockedUsersList.includes(currentActiveChatContact.uid)) return showToast('User is blocked', '#ef4444');
@@ -2236,8 +1541,7 @@
         if (!amount || amount <= 0) return showToast('Enter a valid amount', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/mini-app/peer-transfer`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ sourceId: sessionUserUid, targetId: currentActiveChatContact.uid, amount })
             });
             const r = await res.json();
@@ -2246,9 +1550,13 @@
             recordPaymentInThread(amount);
             amtInput.value = '';
             fetchUserData(true);
+            if (!quickPayContacts.some(c => c.uid === currentActiveChatContact.uid && c.ownerUid === sessionUserUid)) {
+                quickPayContacts.push({ uid: currentActiveChatContact.uid, name: currentActiveChatContact.name, ownerUid: sessionUserUid });
+                localStorage.setItem('quickpay_contacts', JSON.stringify(quickPayContacts));
+                renderQuickPayPeopleGrid();
+            }
         } catch (err) { showToast('Network error', '#ef4444'); }
     }
-
     function recordPaymentInThread(amount) {
         const uid = currentActiveChatContact.uid;
         if (!quickPayThreads[uid]) quickPayThreads[uid] = [];
@@ -2258,7 +1566,6 @@
         renderQuickPayTransactionHistory();
     }
 
-    // ==================== NAV ====================
     function switchMainTab(target, el) {
         document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
         document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
@@ -2268,20 +1575,32 @@
         if (target === 'home') loadTasksFromDB();
     }
 
-    // ==================== UPI EDITOR ====================
-    function openUpiEditor() {
+    function openUpiSheet() {
         const u = window.__userData || {};
-        document.getElementById('upi-editor-input').value = (u.upi && u.upi !== 'not_linked') ? u.upi : '';
-        openModal('modal-upi-editor');
+        const upiVal = (u.upi && u.upi !== 'not_linked') ? u.upi : '';
+        document.getElementById('upi-sheet-input').value = upiVal;
+        document.getElementById('upi-sheet-amount').value = '';
+        document.getElementById('upi-sheet-min').innerText = `Min: ₹${globalMinWithdraw}`;
+        document.getElementById('upi-sheet-max').innerText = `Max: ₹${globalMaxWithdraw}`;
+        openModal('modal-upi-sheet');
+        if (!globalMinWithdraw || !globalMaxWithdraw) loadGlobalSettings();
     }
-
-    async function saveUpiFromEditor() {
-        const upi = document.getElementById('upi-editor-input').value.trim();
+    async function loadGlobalSettings() {
+        try {
+            const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/settings?adminId=${sessionUserUid}`);
+            const r = await res.json();
+            if (r.success && r.settings) {
+                globalMinWithdraw = r.settings.minWithdraw || 1;
+                globalMaxWithdraw = r.settings.maxWithdraw || 500;
+            }
+        } catch(e) {}
+    }
+    async function saveUpiFromSheet() {
+        const upi = document.getElementById('upi-sheet-input').value.trim();
         if (!upi) return showToast('Enter UPI ID', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/user/${sessionUserUid}/upi`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ upi })
             });
             const r = await res.json();
@@ -2289,67 +1608,34 @@
                 showToast('UPI saved!', '#10b981');
                 if (window.__userData) window.__userData.upi = upi;
                 document.getElementById('wallet-upi-display').innerText = upi;
-                closeModal('modal-upi-editor');
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
-    // ==================== WITHDRAW SHEET ====================
-    async function openWithdrawSheet() {
-        const u = window.__userData || {};
-        const upiVal = (u.upi && u.upi !== 'not_linked') ? u.upi : null;
-        if (!upiVal) {
-            showToast('Please add UPI ID first', '#ef4444');
-            openUpiEditor();
-            return;
-        }
-        document.getElementById('wd-upi-display').innerText = upiVal;
-        document.getElementById('wd-amount-input').value = '';
-        
-        try {
-            const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/settings?adminId=${sessionUserUid}`);
-            const r = await res.json();
-            if (r.success && r.settings) {
-                document.getElementById('wd-min-label').innerText = `Min: ₹${r.settings.minWithdraw || 1}`;
-                document.getElementById('wd-max-label').innerText = `Max: ₹${r.settings.maxWithdraw || 500}`;
-            }
-        } catch(e) {
-            document.getElementById('wd-min-label').innerText = 'Min: ₹1';
-            document.getElementById('wd-max-label').innerText = 'Max: ₹500';
-        }
-        
-        openModal('modal-withdraw-sheet');
-    }
-
-    async function submitWithdrawFromSheet() {
-        const amount = parseFloat(document.getElementById('wd-amount-input').value);
+    async function submitWithdrawFromUpiSheet() {
+        const amount = parseFloat(document.getElementById('upi-sheet-amount').value);
         if (!amount || amount <= 0) return showToast('Enter valid amount', '#ef4444');
         const u = window.__userData || {};
         const upiVal = u.upi;
-        if (!upiVal || upiVal === 'not_linked') return showToast('UPI not linked', '#ef4444');
-
+        if (!upiVal || upiVal === 'not_linked') return showToast('Save UPI first', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/mini-app/withdraw`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: sessionUserUid, upi: upiVal, amount })
             });
             const r = await res.json();
             if (r.error) return showToast(r.error, '#ef4444');
-            closeModal('modal-withdraw-sheet');
+            closeModal('modal-upi-sheet');
             openModal('modal-success-anim');
             fetchUserData(true);
         } catch (err) { showToast('Network error', '#ef4444'); }
     }
 
-    // ==================== VOUCHER ====================
     async function claimVoucherTokenSubmit() {
         const code = document.getElementById('txt-voucher-code').value.trim();
         if (!code) return showToast('Enter a voucher code', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/mini-app/redeem-code`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: sessionUserUid, code })
             });
             const r = await res.json();
@@ -2362,7 +1648,6 @@
         } catch (err) { showToast('Network error', '#ef4444'); }
     }
 
-    // ==================== PAYOUT SETUP ====================
     async function loadPayoutSetup() {
         if (window.__userData) {
             const r = window.__userData;
@@ -2380,34 +1665,27 @@
             }
         } catch (e) {}
     }
-
     async function saveUpiSetup() {
         const upi = document.getElementById('setup-upi-input').value.trim();
         if (!upi) return showToast('Enter UPI ID', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/user/${sessionUserUid}/upi`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ upi })
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ upi })
             });
             const r = await res.json();
-            if (r.success) { 
-                showToast('UPI saved!', '#10b981'); 
+            if (r.success) {
+                showToast('UPI saved!', '#10b981');
                 if (window.__userData) window.__userData.upi = upi;
                 document.getElementById('wallet-upi-display').innerText = upi;
-            }
-            else showToast(r.error || 'Failed', '#ef4444');
+            } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function saveWalletSetup() {
         const wallet = document.getElementById('setup-wallet-input').value.trim();
         if (!wallet) return showToast('Enter wallet', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/user/${sessionUserUid}/wallet`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ wallet })
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ wallet })
             });
             const r = await res.json();
             if (r.success) { showToast('Wallet saved!', '#10b981'); if (window.__userData) window.__userData.wallet = wallet; }
@@ -2415,28 +1693,137 @@
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
 
-    // ==================== HISTORY ====================
     async function loadHistoryPage() {
         const container = document.getElementById('history-content-container');
         container.innerHTML = '<p style="font-size:12px; color:var(--text-sub); text-align:center; padding:20px;">Loading...</p>';
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/user/${sessionUserUid}`);
             const data = await res.json();
-            if (data.success && data.user) {
-                const u = data.user;
-                const histHtml = (u.history && u.history.length > 0)
-                    ? u.history.slice(0, 20).map(h => `<div style="padding:8px; border-bottom:1px solid var(--glass-border); font-size:12px;">• ${sanitizeText(h.method || 'N/A')}: ₹${h.amount || 0} → ${sanitizeText(h.status || '')}</div>`).join('')
-                    : '<p style="font-size:12px; color:var(--text-sub); text-align:center; padding:10px;">No payout records.</p>';
-                container.innerHTML = `<div class="glass-card"><h4 style="font-size:13px; margin-bottom:8px;">💰 Total Withdrawn</h4><div style="font-size:24px; font-weight:800; color:var(--green-accent);">₹${Number(u.totalWithdrawn || 0).toFixed(2)}</div></div><div class="glass-card"><h4 style="font-size:13px; margin-bottom:8px;">🎁 Current Balance</h4><div style="font-size:24px; font-weight:800; color:var(--red-brand);">₹${Number(u.balance || 0).toFixed(2)}</div></div><div class="glass-card"><h4 style="font-size:13px; margin-bottom:8px;">📜 Payout History</h4>${histHtml}</div>`;
-            } else {
+            if (!data.success || !data.user) {
                 container.innerHTML = '<p style="font-size:12px; color:var(--text-sub); text-align:center;">No data.</p>';
+                return;
             }
+            const u = data.user;
+            const totalRewards = (u.rewardHistory || []).reduce((acc, h) => {
+                const match = String(h).match(/\+₹([\d.]+)/);
+                return acc + (match ? parseFloat(match[1]) : 0);
+            }, 0);
+            const totalWithdrawn = Number(u.totalWithdrawn || 0);
+            const withdrawCount = (u.history || []).length;
+            container.innerHTML = `
+                <div class="glass-card">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:center;">
+                        <div>
+                            <div style="font-size:10.5px; color:var(--text-sub); text-transform:uppercase; font-weight:700;">Total Rewards</div>
+                            <div style="font-size:22px; font-weight:800; color:var(--green-accent); margin-top:5px;">₹${totalRewards.toFixed(2)}</div>
+                        </div>
+                        <div>
+                            <div style="font-size:10.5px; color:var(--text-sub); text-transform:uppercase; font-weight:700;">Total Withdrawn</div>
+                            <div style="font-size:22px; font-weight:800; color:var(--red-brand); margin-top:5px;">₹${totalWithdrawn.toFixed(2)}</div>
+                        </div>
+                    </div>
+                    <div style="text-align:center; margin-top:12px; font-size:11px; color:var(--text-sub);">
+                        <i class="fa-solid fa-money-bill-transfer"></i> ${withdrawCount} withdrawals made
+                    </div>
+                </div>
+                <div class="history-tabs">
+                    <div class="history-tab active" onclick="switchHistoryTab('rewards', this)"><i class="fa-solid fa-gift"></i> Rewards</div>
+                    <div class="history-tab" onclick="switchHistoryTab('payout', this)"><i class="fa-solid fa-money-bill-transfer"></i> Payout</div>
+                </div>
+                <div id="history-tab-content"></div>
+            `;
+            historyActiveTab = 'rewards';
+            renderHistoryTab(u);
         } catch (e) {
             container.innerHTML = '<p style="font-size:12px; color:var(--text-sub); text-align:center;">Error loading.</p>';
         }
     }
+    function switchHistoryTab(tab, el) {
+        historyActiveTab = tab;
+        document.querySelectorAll('.history-tab').forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+        renderHistoryTab(window.__historyUserData || window.__userData || {});
+    }
+    function renderHistoryTab(u) {
+        window.__historyUserData = u;
+        const box = document.getElementById('history-tab-content');
+        if (!box) return;
+        if (historyActiveTab === 'rewards') {
+            const rewards = (u.rewardHistory || []).slice(0, 50);
+            if (rewards.length === 0) {
+                box.innerHTML = `<div class="glass-card" style="text-align:center; padding:24px; color:var(--text-sub); font-size:12.5px;"><i class="fa-solid fa-gift" style="font-size:26px; opacity:0.4; margin-bottom:8px;"></i><p>No rewards yet.</p></div>`;
+                return;
+            }
+            box.innerHTML = '';
+            rewards.forEach(r => {
+                const match = String(r).match(/\+₹([\d.]+)/);
+                const amt = match ? parseFloat(match[1]) : 0;
+                let icon = 'fa-gift'; let iconColor = 'var(--green-accent)'; let title = 'Reward';
+                const lowerR = String(r).toLowerCase();
+                if (lowerR.includes('task')) { icon = 'fa-list-check'; iconColor = 'var(--blue-accent)'; title = 'Task Reward'; }
+                else if (lowerR.includes('gift code') || lowerR.includes('code')) { icon = 'fa-ticket'; iconColor = 'var(--purple-accent)'; title = 'Gift Code'; }
+                else if (lowerR.includes('referral')) { icon = 'fa-users'; iconColor = 'var(--yellow-accent)'; title = 'Referral Bonus'; }
+                else if (lowerR.includes('admin') || lowerR.includes('balance credit')) { icon = 'fa-user-shield'; iconColor = 'var(--red-brand)'; title = 'Admin Reward'; }
+                const cleanText = String(r).replace(/\+₹[\d.]+/, '').replace(/[():]/g, '').trim();
+                const item = document.createElement('div');
+                item.className = 'reward-item';
+                item.innerHTML = `
+                    <div class="reward-item-icon" style="background:${iconColor}22; color:${iconColor};"><i class="fa-solid ${icon}"></i></div>
+                    <div class="reward-item-info">
+                        <div class="reward-item-title">${title}</div>
+                        <div class="reward-item-meta">${sanitizeText(cleanText || 'Reward credited')}</div>
+                    </div>
+                    <div class="reward-item-amt" style="color:var(--green-accent);">+₹${amt.toFixed(2)}</div>
+                `;
+                box.appendChild(item);
+            });
+        } else {
+            const payouts = (u.history || []).slice(0, 50);
+            if (payouts.length === 0) {
+                box.innerHTML = `<div class="glass-card" style="text-align:center; padding:24px; color:var(--text-sub); font-size:12.5px;"><i class="fa-solid fa-money-bill-transfer" style="font-size:26px; opacity:0.4; margin-bottom:8px;"></i><p>No payout records.</p></div>`;
+                return;
+            }
+            box.innerHTML = '';
+            payouts.forEach(h => {
+                const amt = Number(h.amount || 0);
+                const status = String(h.status || '').toLowerCase();
+                let statusColor = 'var(--yellow-accent)';
+                if (status.includes('approved')) statusColor = 'var(--green-accent)';
+                else if (status.includes('rejected')) statusColor = '#f87171';
+                const item = document.createElement('div');
+                item.className = 'reward-item';
+                item.style.cursor = 'pointer';
+                item.onclick = () => showPayoutDetail(h);
+                item.innerHTML = `
+                    <div class="reward-item-icon" style="background:${statusColor}22; color:${statusColor};"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                    <div class="reward-item-info">
+                        <div class="reward-item-title">₹${amt.toFixed(2)} <span style="font-size:10.5px; font-weight:600; color:${statusColor};">• ${sanitizeText(h.status || '')}</span></div>
+                        <div class="reward-item-meta">${sanitizeText(h.method || 'UPI')} • ${sanitizeText(h.date || '')}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color:var(--text-sub); font-size:12px;"></i>
+                `;
+                box.appendChild(item);
+            });
+        }
+    }
+    function showPayoutDetail(h) {
+        const u = window.__userData || {};
+        const upiVal = u.upi || 'not linked';
+        const detail = `
+            <div class="glass-card">
+                <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-money-bill-transfer"></i> Payout Details</h4>
+                <div class="detail-row"><span class="label">Amount</span><span class="value" style="color:var(--green-accent);">₹${Number(h.amount||0).toFixed(2)}</span></div>
+                <div class="detail-row"><span class="label">Method</span><span class="value">${sanitizeText(h.method || 'UPI')}</span></div>
+                <div class="detail-row"><span class="label">Status</span><span class="value">${sanitizeText(h.status || 'Pending')}</span></div>
+                <div class="detail-row"><span class="label">Destination UPI</span><span class="value" style="font-size:11px; word-break:break-all;">${sanitizeText(upiVal)}</span></div>
+                <div class="detail-row"><span class="label">User</span><span class="value">${sanitizeText(u.name || 'You')}</span></div>
+                <div class="detail-row"><span class="label">Date</span><span class="value">${sanitizeText(h.date || 'N/A')}</span></div>
+            </div>
+        `;
+        const container = document.getElementById('history-content-container');
+        container.innerHTML = detail + `<button class="glass-btn" style="margin-top:14px;" onclick="loadHistoryPage()"><i class="fa-solid fa-chevron-left"></i> Back</button>`;
+    }
 
-    // ==================== LEADERBOARD ====================
     async function loadLeaderboard() {
         const container = document.getElementById('leaderboard-rank-dock');
         container.innerHTML = '<div class="glass-card" style="text-align:center; padding:20px; color:var(--text-sub);"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>';
@@ -2444,15 +1831,55 @@
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/leaderboard`);
             const r = await res.json();
             if (r.success && r.leaders && r.leaders.length > 0) {
-                container.innerHTML = '';
-                r.leaders.forEach((u, i) => {
-                    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i+1}`;
-                    const row = document.createElement('div');
-                    row.className = 'glass-card';
-                    row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:14px;';
-                    row.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><span style="font-size:20px;">${medal}</span><span style="font-weight:700; font-size:13px;">${sanitizeText(u.name)}</span></div><b style="color:var(--green-accent); font-size:14px;">₹${Number(u.balance).toFixed(2)}</b>`;
-                    container.appendChild(row);
+                const leaders = r.leaders;
+                leaders.forEach(l => {
+                    if (userProfileCache[l.id]) cacheUserProfile(l.id, l.name, userProfileCache[l.id].photo);
                 });
+                let html = '<div class="podium-row">';
+                if (leaders[1]) {
+                    html += `
+                        <div class="podium-item podium-2">
+                            <div class="podium-medal">🥈</div>
+                            <div class="podium-avatar" style="position:relative; overflow:hidden;">${getUserAvatarHTML(leaders[1].id, leaders[1].name, 68)}</div>
+                            <div class="podium-name">${sanitizeText(leaders[1].name)}</div>
+                            <div class="podium-bal">₹${Number(leaders[1].balance).toFixed(2)}</div>
+                        </div>
+                    `;
+                }
+                if (leaders[0]) {
+                    html += `
+                        <div class="podium-item podium-1">
+                            <div class="podium-medal" style="font-size:24px;">👑</div>
+                            <div class="podium-avatar" style="position:relative; overflow:hidden;">${getUserAvatarHTML(leaders[0].id, leaders[0].name, 84)}</div>
+                            <div class="podium-name" style="font-size:12.5px;">${sanitizeText(leaders[0].name)}</div>
+                            <div class="podium-bal" style="font-size:14px;">₹${Number(leaders[0].balance).toFixed(2)}</div>
+                        </div>
+                    `;
+                }
+                if (leaders[2]) {
+                    html += `
+                        <div class="podium-item podium-3">
+                            <div class="podium-medal">🥉</div>
+                            <div class="podium-avatar" style="position:relative; overflow:hidden;">${getUserAvatarHTML(leaders[2].id, leaders[2].name, 68)}</div>
+                            <div class="podium-name">${sanitizeText(leaders[2].name)}</div>
+                            <div class="podium-bal">₹${Number(leaders[2].balance).toFixed(2)}</div>
+                        </div>
+                    `;
+                }
+                html += '</div>';
+                leaders.slice(3).forEach((u, i) => {
+                    html += `
+                        <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <b style="font-size:14px; color:var(--text-sub); min-width:24px;">#${i+4}</b>
+                                ${getUserAvatarHTML(u.id, u.name, 38)}
+                                <div><div style="font-weight:700; font-size:13px;">${sanitizeText(u.name)}</div></div>
+                            </div>
+                            <b style="color:var(--green-accent); font-size:13.5px;">₹${Number(u.balance).toFixed(2)}</b>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
             } else {
                 container.innerHTML = '<div class="glass-card" style="text-align:center; padding:30px; color:var(--text-sub);"><i class="fa-solid fa-trophy" style="font-size:32px; color:gold; margin-bottom:10px;"></i><p style="font-size:12.5px;">No rankings yet.</p></div>';
             }
@@ -2461,7 +1888,6 @@
         }
     }
 
-    // ==================== ADMIN: CORE ====================
     async function loadAdminStats() {
         if (!isRealAdmin) return;
         try {
@@ -2475,14 +1901,12 @@
             }
         } catch (err) { console.warn("Admin stats fetch failed:", err); }
     }
-
     function openAdminSection(name) {
         if (!isRealAdmin) { showToast('⛔ Access Denied', '#ef4444'); return; }
         document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
         document.getElementById('admin-main-menu').style.display = 'none';
         const sec = document.getElementById(`admin-section-${name}`);
         if (sec) sec.classList.add('active');
-
         if (name === 'withdrawals') loadPendingWithdrawals();
         if (name === 'tasks') { loadCategoriesForTaskForm(); loadAdminTasks(); }
         if (name === 'vouchers') loadAdminVouchers();
@@ -2499,13 +1923,11 @@
         if (name === 'categories') loadAdminCategories();
         if (name === 'banners') { loadBannersFromDB().then(() => renderAdminBannerList()); }
     }
-
     function closeAdminSection() {
         document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
         document.getElementById('admin-main-menu').style.display = 'block';
     }
 
-    // ==================== ADMIN: CATEGORIES ====================
     async function loadAdminCategories() {
         const container = document.getElementById('admin-category-list');
         if (!container) return;
@@ -2525,15 +1947,13 @@
             }
         } catch(e) { container.innerHTML = '<p style="font-size:11.5px; color:#f87171; text-align:center;">Error loading.</p>'; }
     }
-
     async function adminAddCategory() {
         const input = document.getElementById('admin-new-category');
         const name = input.value.trim();
         if (!name) return showToast('Enter category name', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/categories`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, name })
             });
             const r = await res.json();
@@ -2546,21 +1966,16 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch(e) { showToast('Network error', '#ef4444'); }
     }
-
     async function adminDeleteCategory(name) {
         showConfirm('Delete Category', `Delete "${name}"?`, async () => {
             try {
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/categories/${encodeURIComponent(name)}?adminId=${sessionUserUid}`, { method: 'DELETE' });
                 const r = await res.json();
-                if (r.success) {
-                    showToast('Deleted', '#ef4444');
-                    await loadAdminCategories();
-                    await loadCategoriesFromDB();
-                } else showToast(r.error || 'Failed', '#ef4444');
+                if (r.success) { showToast('Deleted', '#ef4444'); await loadAdminCategories(); await loadCategoriesFromDB(); }
+                else showToast(r.error || 'Failed', '#ef4444');
             } catch(e) { showToast('Network error', '#ef4444'); }
         });
     }
-
     function loadCategoriesForTaskForm() {
         const sel = document.getElementById('admin-task-category');
         if (!sel) return;
@@ -2568,13 +1983,11 @@
         allCategories.forEach(cat => {
             if (cat === 'All') return;
             const opt = document.createElement('option');
-            opt.value = cat;
-            opt.textContent = cat;
+            opt.value = cat; opt.textContent = cat;
             sel.appendChild(opt);
         });
     }
 
-    // ==================== ADMIN: TASKS ====================
     async function adminCreateTask() {
         const title = document.getElementById('admin-task-title').value.trim();
         const desc = document.getElementById('admin-task-desc').value.trim();
@@ -2584,8 +1997,7 @@
         if (!title || !url || isNaN(amount)) return showToast('Fill title, URL and reward', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/tasks`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, title, desc, url, amount, category })
             });
             const r = await res.json();
@@ -2601,7 +2013,6 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function loadAdminTasks() {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/tasks?adminId=${sessionUserUid}`);
@@ -2614,27 +2025,82 @@
             container.innerHTML = '';
             r.tasks.forEach(t => {
                 const row = document.createElement('div');
-                row.style.cssText = 'padding:10px; background:rgba(255,255,255,0.03); border-radius:10px; margin-bottom:8px;';
-                row.innerHTML = `<div style="font-weight:700; font-size:12.5px;">${sanitizeText(t.title)} ${t.category ? `<span style="font-size:10px; color:var(--purple-accent);">[${sanitizeText(t.category)}]</span>` : ''}</div><div style="font-size:11px; color:var(--text-sub);">Reward: ₹${t.amount} • ${t.active ? '🟢 Active' : '🔴 Off'}</div><button class="glass-btn danger" style="padding:6px 10px; margin-top:8px; font-size:11px;" onclick="adminDeleteTask('${t.id}')"><i class="fa-solid fa-trash"></i> Delete</button>`;
+                row.className = 'task-admin-row';
+                row.onclick = () => openAdminTaskEdit(t.id);
+                const amt = Number(t.amount || 0);
+                row.innerHTML = `
+                    <div style="flex:1; overflow:hidden;">
+                        <div style="font-weight:700; font-size:13px;">${sanitizeText(t.title)}</div>
+                        <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">₹${amt.toFixed(2)} ${t.category ? `• ${sanitizeText(t.category)}` : ''}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color:var(--text-sub);"></i>
+                `;
                 container.appendChild(row);
             });
         } catch (e) {
             document.getElementById('admin-task-list').innerHTML = `<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading tasks.</p>`;
         }
     }
-
+    function openAdminTaskEdit(tid) {
+        currentEditTaskId = tid;
+        const task = allTasksCache.find(t => String(t.id) === String(tid));
+        if (!task) return showToast('Task not found', '#ef4444');
+        const container = document.getElementById('admin-task-edit-content');
+        container.innerHTML = `
+            <div class="glass-card">
+                <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-pen"></i> Edit Task</h4>
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Title</label>
+                <input type="text" id="edit-task-title" class="glass-input" value="${sanitizeText(task.title || '')}">
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Description</label>
+                <input type="text" id="edit-task-desc" class="glass-input" value="${sanitizeText(task.desc || '')}">
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">URL</label>
+                <input type="url" id="edit-task-url" class="glass-input" value="${sanitizeText(task.url || '')}">
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Reward (₹)</label>
+                <input type="tel" inputmode="decimal" id="edit-task-amt" class="glass-input" value="${Number(task.amount || 0)}">
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Category</label>
+                <select id="edit-task-category" class="glass-input">
+                    <option value="">-- No Category --</option>
+                    ${allCategories.filter(c => c !== 'All').map(c => `<option value="${sanitizeText(c)}" ${task.category === c ? 'selected' : ''}>${sanitizeText(c)}</option>`).join('')}
+                </select>
+                <button class="glass-btn primary" style="margin-top:6px;" onclick="adminSaveTaskEdit()"><i class="fa-solid fa-save"></i> Save Changes</button>
+                <button class="glass-btn danger" style="margin-top:8px;" onclick="adminDeleteTask('${task.id}')"><i class="fa-solid fa-trash"></i> Delete Task</button>
+            </div>
+        `;
+        openSubPage('page-admin-task-edit');
+    }
+    async function adminSaveTaskEdit() {
+        if (!currentEditTaskId) return;
+        const title = document.getElementById('edit-task-title').value.trim();
+        const desc = document.getElementById('edit-task-desc').value.trim();
+        const url = document.getElementById('edit-task-url').value.trim();
+        const amount = parseFloat(document.getElementById('edit-task-amt').value);
+        const category = document.getElementById('edit-task-category').value;
+        try {
+            const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/tasks/${currentEditTaskId}`, {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ adminId: sessionUserUid, title, desc, url, amount, category })
+            });
+            const r = await res.json();
+            if (r.success) {
+                showToast('Task updated!', '#10b981');
+                closeSubPage('page-admin-task-edit');
+                await loadTasksFromDB();
+                loadAdminTasks();
+            } else showToast(r.error || 'Failed', '#ef4444');
+        } catch (e) { showToast('Network error', '#ef4444'); }
+    }
     async function adminDeleteTask(tid) {
         showConfirm('Delete Task', 'Delete this task?', async () => {
             try {
                 await fetch(`${ENGINE_API_ENDPOINT}/api/admin/tasks/${tid}?adminId=${sessionUserUid}`, { method: 'DELETE' });
                 showToast('Task deleted', '#ef4444');
+                closeSubPage('page-admin-task-edit');
                 loadAdminTasks();
                 loadTasksFromDB();
             } catch (e) { showToast('Failed', '#ef4444'); }
         });
     }
 
-    // ==================== ADMIN: WITHDRAWALS ====================
     async function loadPendingWithdrawals() {
         const container = document.getElementById('admin-withdrawals-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -2656,13 +2122,11 @@
             container.innerHTML = `<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>`;
         }
     }
-
     async function adminApproveWd(wid) {
         showConfirm('Approve', 'Approve this withdrawal?', async () => {
             try {
                 await fetch(`${ENGINE_API_ENDPOINT}/api/admin/withdrawals/${wid}/approve`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid })
                 });
                 showToast('Approved!', '#10b981');
@@ -2670,13 +2134,11 @@
             } catch (e) { showToast('Failed', '#ef4444'); }
         });
     }
-
     async function adminRejectWd(wid) {
         showConfirm('Reject', 'Reject this withdrawal?', async () => {
             try {
                 await fetch(`${ENGINE_API_ENDPOINT}/api/admin/withdrawals/${wid}/reject`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid })
                 });
                 showToast('Rejected', '#ef4444');
@@ -2691,8 +2153,7 @@
         showConfirm('Broadcast', `Send to ALL users?`, async () => {
             try {
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/broadcast`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid, text, mode: 'copy' })
                 });
                 const r = await res.json();
@@ -2711,8 +2172,7 @@
         if (!codeString || !awardValue) return showToast('Fill all fields', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/create-code`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, codeString, awardValue, maxUsers })
             });
             const r = await res.json();
@@ -2725,7 +2185,6 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (err) { showToast('Network error', '#ef4444'); }
     }
-
     async function loadAdminVouchers() {
         const container = document.getElementById('admin-voucher-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -2736,16 +2195,103 @@
                 container.innerHTML = `<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">No codes created.</p>`;
                 return;
             }
+            allVouchersCache = r.codes;
             container.innerHTML = '';
             r.codes.forEach(c => {
                 const row = document.createElement('div');
-                row.style.cssText = 'padding:10px; background:rgba(255,255,255,0.03); border-radius:10px; margin-bottom:8px; font-size:12px;';
-                row.innerHTML = `<div><b>${sanitizeText(c.code)}</b> — ₹${c.amount}</div><div style="color:var(--text-sub); font-size:11px;">Used: ${c.claimedBy?.length || 0}/${c.maxUsers}</div>`;
+                row.className = 'task-admin-row';
+                row.onclick = () => openAdminCodeEdit(c.code);
+                row.innerHTML = `
+                    <div style="flex:1; overflow:hidden;">
+                        <div style="font-weight:700; font-size:13px;">${sanitizeText(c.code)}</div>
+                        <div style="font-size:10.5px; color:var(--text-sub); margin-top:2px;">₹${c.amount} • Used: ${c.claimedBy?.length || 0}/${c.maxUsers} ${c.active ? '• 🟢' : '• 🔴'}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color:var(--text-sub);"></i>
+                `;
                 container.appendChild(row);
             });
         } catch (e) {
             container.innerHTML = `<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>`;
         }
+    }
+    async function openAdminCodeEdit(code) {
+        currentEditCodeId = code;
+        const c = allVouchersCache.find(x => x.code === code);
+        if (!c) return showToast('Code not found', '#ef4444');
+        openSubPage('page-admin-code-edit');
+        const container = document.getElementById('admin-code-edit-content');
+        container.innerHTML = '<div class="glass-card" style="text-align:center;"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>';
+        let claimersFinal = '';
+        if (c.claimedBy && c.claimedBy.length > 0) {
+            for (const uid of c.claimedBy) {
+                try {
+                    const res = await fetch(`${ENGINE_API_ENDPOINT}/api/user/${uid}`);
+                    const r = await res.json();
+                    if (r.success && r.user) {
+                        const photo = userProfileCache[uid]?.photo;
+                        const avatarHtml = photo ? `<img src="${photo}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">` : `<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue-accent),var(--red-brand));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:14px;">${sanitizeText((r.user.name||'U').charAt(0).toUpperCase())}</div>`;
+                        claimersFinal += `<div class="list-item-row" style="display:flex; align-items:center; gap:10px;">${avatarHtml}<div style="flex:1;"><div style="font-weight:700; font-size:12.5px;">${sanitizeText(r.user.name)}</div><div style="font-size:10.5px; color:var(--text-sub);">UID: ${r.user.id}</div></div></div>`;
+                    }
+                } catch(e) {}
+            }
+        }
+        if (!claimersFinal) claimersFinal = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">No one claimed yet.</p>';
+        container.innerHTML = `
+            <div class="glass-card">
+                <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-ticket"></i> Code Details</h4>
+                <div class="detail-row"><span class="label">Code</span><span class="value">${sanitizeText(c.code)}</span></div>
+                <div class="detail-row"><span class="label">Value</span><span class="value" style="color:var(--green-accent);">₹${c.amount}</span></div>
+                <div class="detail-row"><span class="label">Max Users</span><span class="value">${c.maxUsers}</span></div>
+                <div class="detail-row"><span class="label">Claimed</span><span class="value">${c.claimedBy?.length || 0}</span></div>
+                <div class="detail-row"><span class="label">Status</span><span class="value" style="color:${c.active ? 'var(--green-accent)' : '#f87171'};">${c.active ? '🟢 Active' : '🔴 Disabled'}</span></div>
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-top:14px; margin-bottom:4px;">Edit Amount (₹)</label>
+                <input type="tel" inputmode="decimal" id="edit-code-amt" class="glass-input" value="${c.amount}">
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Edit Max Users</label>
+                <input type="tel" inputmode="numeric" id="edit-code-max" class="glass-input" value="${c.maxUsers}">
+                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Status</label>
+                <select id="edit-code-active" class="glass-input">
+                    <option value="true" ${c.active ? 'selected' : ''}>🟢 Active</option>
+                    <option value="false" ${!c.active ? 'selected' : ''}>🔴 Disabled</option>
+                </select>
+                <button class="glass-btn primary" style="margin-top:6px;" onclick="adminSaveCodeEdit()"><i class="fa-solid fa-save"></i> Save Changes</button>
+                <button class="glass-btn danger" style="margin-top:8px;" onclick="adminDeleteCodeFromDetail('${c.code}')"><i class="fa-solid fa-trash"></i> Delete Code</button>
+            </div>
+            <div class="glass-card">
+                <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-users"></i> Claimed Users (${c.claimedBy?.length || 0})</h4>
+                ${claimersFinal}
+            </div>
+        `;
+    }
+    async function adminSaveCodeEdit() {
+        if (!currentEditCodeId) return;
+        const newAmt = parseFloat(document.getElementById('edit-code-amt').value) || 0;
+        const newMax = parseInt(document.getElementById('edit-code-max').value) || 1;
+        const newActive = document.getElementById('edit-code-active').value === 'true';
+        try {
+            const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/update-code`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ adminId: sessionUserUid, code: currentEditCodeId, amount: newAmt, maxUsers: newMax, active: newActive })
+            });
+            const r = await res.json();
+            if (r.success) {
+                showToast('Code updated!', '#10b981');
+                closeSubPage('page-admin-code-edit');
+                loadAdminVouchers();
+            } else showToast(r.error || 'Failed', '#ef4444');
+        } catch (e) { showToast('Network error', '#ef4444'); }
+    }
+    async function adminDeleteCodeFromDetail(code) {
+        showConfirm('Delete Code', `Delete code "${code}"?`, async () => {
+            try {
+                await fetch(`${ENGINE_API_ENDPOINT}/api/admin/delete-code`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ adminId: sessionUserUid, code })
+                });
+                showToast('Code deleted', '#ef4444');
+                closeSubPage('page-admin-code-edit');
+                loadAdminVouchers();
+            } catch (e) { showToast('Failed', '#ef4444'); }
+        });
     }
 
     async function adminAddChannel() {
@@ -2755,8 +2301,7 @@
         if (!name || !link) return showToast('Fill name and link', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/channels`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, name, link, username })
             });
             const r = await res.json();
@@ -2769,7 +2314,6 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function loadAdminChannels() {
         const container = document.getElementById('admin-channels-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -2791,7 +2335,6 @@
             container.innerHTML = `<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>`;
         }
     }
-
     async function adminRemoveChannel(index) {
         showConfirm('Remove Channel', 'Remove this channel?', async () => {
             try {
@@ -2809,8 +2352,7 @@
         if (!name || !url) return showToast('Fill all fields', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/gateways`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, name, type, url })
             });
             const r = await res.json();
@@ -2822,7 +2364,6 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function loadAdminGateways() {
         const container = document.getElementById('admin-gateways-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -2859,10 +2400,11 @@
                 document.getElementById('set-max-wd').value = s.maxWithdraw || '';
                 document.getElementById('set-refer-amt').value = s.perRefer || '';
                 document.getElementById('set-tax').value = s.withdrawTax || '';
+                globalMinWithdraw = s.minWithdraw || 1;
+                globalMaxWithdraw = s.maxWithdraw || 500;
             }
         } catch (e) { console.warn('Settings load failed:', e); }
     }
-
     async function adminSaveSettings() {
         const payload = {
             adminId: sessionUserUid,
@@ -2877,13 +2419,14 @@
         };
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/settings`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
             });
             const r = await res.json();
-            if (r.success) showToast('Settings saved!', '#10b981');
-            else showToast(r.error || 'Failed', '#ef4444');
+            if (r.success) {
+                showToast('Settings saved!', '#10b981');
+                globalMinWithdraw = payload.minWithdraw;
+                globalMaxWithdraw = payload.maxWithdraw;
+            } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
 
@@ -2893,8 +2436,7 @@
         showConfirm('Ban User', `Ban user ${uid}?`, async () => {
             try {
                 await fetch(`${ENGINE_API_ENDPOINT}/api/admin/ban`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid, targetId: uid })
                 });
                 showToast('User banned', '#ef4444');
@@ -2903,14 +2445,12 @@
             } catch (e) { showToast('Failed', '#ef4444'); }
         });
     }
-
     async function adminUnbanUser() {
         const uid = document.getElementById('admin-unban-uid').value.trim();
         if (!uid) return showToast('Enter User ID', '#ef4444');
         try {
             await fetch(`${ENGINE_API_ENDPOINT}/api/admin/unban`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, targetId: uid })
             });
             showToast('User unbanned', '#10b981');
@@ -2918,7 +2458,6 @@
             loadBannedUsers();
         } catch (e) { showToast('Failed', '#ef4444'); }
     }
-
     async function loadBannedUsers() {
         const container = document.getElementById('admin-banned-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -2940,12 +2479,10 @@
             container.innerHTML = `<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>`;
         }
     }
-
     async function adminUnbanFromList(uid) {
         try {
             await fetch(`${ENGINE_API_ENDPOINT}/api/admin/unban`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, targetId: uid })
             });
             showToast('Unbanned', '#10b981');
@@ -2958,8 +2495,7 @@
         if (!uid) return showToast('Enter User ID', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/subadmins`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, targetId: uid })
             });
             const r = await res.json();
@@ -2970,7 +2506,6 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function loadSubAdmins() {
         const container = document.getElementById('admin-subadmins-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -2992,7 +2527,6 @@
             container.innerHTML = `<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>`;
         }
     }
-
     async function adminRemoveSubAdmin(id) {
         showConfirm('Remove Sub-Admin', `Remove ${id}?`, async () => {
             try {
@@ -3009,8 +2543,7 @@
         if (!uid || !text) return showToast('Fill all fields', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/message-user`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, targetId: uid, text })
             });
             const r = await res.json();
@@ -3022,19 +2555,16 @@
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
 
-    // ==================== REGISTERED USERS LIST ====================
     async function loadRegisteredUsers(reset = false) {
         const container = document.getElementById('registered-users-list-container');
         const loadMoreBtn = document.getElementById('registered-users-load-more');
         const countEl = document.getElementById('registered-users-count');
-
         if (reset) {
             regUsersPage = 0;
             regUsersCache = [];
             container.innerHTML = '<p style="font-size:12px; color:var(--text-sub); text-align:center; padding:20px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading users...</p>';
             loadMoreBtn.style.display = 'none';
         }
-
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/users/list?adminId=${sessionUserUid}&page=${regUsersPage}&limit=${REG_USERS_PAGE_SIZE}`);
             const r = await res.json();
@@ -3048,17 +2578,12 @@
             const total = r.total || regUsersCache.length;
             countEl.innerText = `Showing: ${regUsersCache.length} / ${total} users`;
             renderRegisteredUsersList();
-            if (regUsersHasMore) {
-                loadMoreBtn.style.display = 'block';
-                regUsersPage++;
-            } else {
-                loadMoreBtn.style.display = 'none';
-            }
+            if (regUsersHasMore) { loadMoreBtn.style.display = 'block'; regUsersPage++; }
+            else loadMoreBtn.style.display = 'none';
         } catch (e) {
             container.innerHTML = '<p style="font-size:12px; color:#f87171; text-align:center; padding:20px;">❌ Network error</p>';
         }
     }
-
     function renderRegisteredUsersList() {
         const container = document.getElementById('registered-users-list-container');
         const searchQuery = (document.getElementById('registered-users-search')?.value || '').trim().toLowerCase();
@@ -3074,13 +2599,12 @@
         }
         container.innerHTML = '';
         filtered.forEach(u => {
-            const initial = sanitizeText((u.name || 'U').charAt(0).toUpperCase());
             const item = document.createElement('div');
             item.className = 'user-list-item';
             item.onclick = () => openAdminUserDetailPage(u.id);
             const tick = u.verified ? ' <span class="blue-tick-badge"><i class="fa-solid fa-check"></i></span>' : '';
             item.innerHTML = `
-                <div class="user-list-avatar">${initial}</div>
+                <div class="user-list-avatar">${getUserAvatarHTML(u.id, u.name, 40).replace(/style="width:40px; height:40px;/, 'style="width:100%; height:100%;')}</div>
                 <div class="user-list-info">
                     <div class="user-list-name">${sanitizeText(u.name || 'Unknown')}${tick}</div>
                     <div class="user-list-meta">🆔 ${u.id} • ${u.isBanned ? '🚫 Banned' : '✅ Active'}</div>
@@ -3090,16 +2614,13 @@
             container.appendChild(item);
         });
     }
-
     function filterRegisteredUsers() { renderRegisteredUsersList(); }
 
-    // ==================== ADMIN USER DETAIL PAGE ====================
     async function openAdminUserDetailPage(uid) {
         currentDetailUserId = uid;
         const container = document.getElementById('admin-user-detail-content');
         container.innerHTML = '<div class="glass-card" style="text-align:center;"><i class="fa-solid fa-spinner fa-spin"></i> Loading profile...</div>';
         openSubPage('page-admin-user-detail');
-
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/user-full/${uid}?adminId=${sessionUserUid}`);
             const r = await res.json();
@@ -3108,18 +2629,18 @@
                 return;
             }
             const u = r.user;
+            if (u.name) cacheUserProfile(u.id, u.name, userProfileCache[u.id]?.photo);
             const withdrawals = r.withdrawals || [];
             const taskSubs = r.taskSubmissions || [];
-            const initial = sanitizeText((u.name || 'U').charAt(0).toUpperCase());
             const tick = u.verified ? ' <span class="blue-tick-badge"><i class="fa-solid fa-check"></i></span>' : '';
-
+            const avatarHtml = getUserAvatarHTML(u.id, u.name, 80);
             container.innerHTML = `
                 <div class="glass-card" style="text-align:center;">
-                    <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,var(--blue-accent),var(--red-brand)); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 10px auto;">${initial}</div>
+                    <div style="margin: 0 auto 10px auto; width:80px; height:80px;">${avatarHtml}</div>
                     <h3 style="font-size:17px; font-weight:800;">${sanitizeText(u.name)}${tick}</h3>
                     <p style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">UID: ${u.id}</p>
                     <div style="display:flex; gap:8px; justify-content:center; margin-top:12px;">
-                        <button class="glass-btn" style="width:auto; padding:8px 14px; font-size:11.5px;" onclick="adminToggleBlueTick(${u.id}, ${!!u.verified})">
+                        <button class="glass-btn" style="width:auto; padding:8px 14px; font-size:11.5px;" onclick="adminToggleBlueTick(${u.id})">
                             <i class="fa-solid ${u.verified ? 'fa-circle-xmark' : 'fa-certificate'}"></i> ${u.verified ? 'Remove Tick' : 'Blue Tick'}
                         </button>
                         <button class="glass-btn" style="width:auto; padding:8px 14px; font-size:11.5px;" onclick="adminEditUserName(${u.id}, '${sanitizeText(u.name)}')">
@@ -3127,7 +2648,6 @@
                         </button>
                     </div>
                 </div>
-
                 <div class="glass-card">
                     <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-user"></i> Profile Details</h4>
                     <div class="detail-row"><span class="label">Name</span><span class="value">${sanitizeText(u.name)}</span></div>
@@ -3141,13 +2661,11 @@
                     <div class="detail-row"><span class="label">Status</span><span class="value" style="color:${u.isBanned ? '#f87171' : 'var(--green-accent)'};">${u.isBanned ? '🚫 Banned' : '✅ Active'}</span></div>
                     <div class="detail-row"><span class="label">Verified</span><span class="value">${u.verified ? '✅ Yes' : '❌ No'}</span></div>
                 </div>
-
                 <div class="glass-card">
                     <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-wallet"></i> Balance Adjust</h4>
                     <input type="tel" inputmode="decimal" id="detail-adj-amt" class="glass-input" placeholder="Amount (+add / -remove)">
                     <button class="glass-btn success" onclick="adminAdjustFromDetail(${u.id})"><i class="fa-solid fa-check"></i> Adjust Balance</button>
                 </div>
-
                 <div class="glass-card">
                     <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-money-bill-transfer"></i> Withdrawals (${withdrawals.length})</h4>
                     ${withdrawals.length === 0 ? '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">No withdrawal history.</p>' : withdrawals.map(w => `
@@ -3161,7 +2679,6 @@
                         </div>
                     `).join('')}
                 </div>
-
                 <div class="glass-card">
                     <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-list-check"></i> Task Submissions (${taskSubs.length})</h4>
                     ${taskSubs.length === 0 ? '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">No task submissions.</p>' : taskSubs.map(t => `
@@ -3174,12 +2691,10 @@
                         </div>
                     `).join('')}
                 </div>
-
                 <div class="glass-card">
                     <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-receipt"></i> Recent Reward Logs</h4>
                     ${(u.rewardHistory || []).length === 0 ? '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">No reward history.</p>' : u.rewardHistory.slice(0, 15).map(h => `<div class="list-item-row">${sanitizeText(h)}</div>`).join('')}
                 </div>
-
                 <div class="glass-card" style="border-color:var(--red-brand);">
                     <h4 class="admin-section-title" style="margin-top:0; color:var(--red-brand);"><i class="fa-solid fa-ban"></i> Ban Control</h4>
                     <button class="glass-btn ${u.isBanned ? 'success' : 'danger'}" onclick="adminToggleBanFromDetail(${u.id}, ${!!u.isBanned})">
@@ -3191,12 +2706,10 @@
             container.innerHTML = '<div class="glass-card" style="text-align:center; color:#f87171;">❌ Network error</div>';
         }
     }
-
-    async function adminToggleBlueTick(uid, currentState) {
+    async function adminToggleBlueTick(uid) {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/toggle-bluetick`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, targetId: uid })
             });
             const r = await res.json();
@@ -3207,14 +2720,12 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function adminEditUserName(uid, currentName) {
         const newName = prompt(`Enter new name:`, currentName);
         if (newName === null || !newName.trim()) return;
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/update-user-name`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, targetId: uid, newName: newName.trim() })
             });
             const r = await res.json();
@@ -3225,15 +2736,13 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function adminAdjustFromDetail(uid) {
         const amt = parseFloat(document.getElementById('detail-adj-amt').value);
         if (isNaN(amt)) return showToast('Enter amount', '#ef4444');
         showConfirm('Adjust Balance', `Adjust ₹${amt} for user ${uid}?`, async () => {
             try {
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/adjust-balance`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid, targetId: uid, delta: amt })
                 });
                 const r = await res.json();
@@ -3246,13 +2755,11 @@
             } catch(e) { showToast('Network error', '#ef4444'); }
         });
     }
-
     async function adminToggleBanFromDetail(uid, currentState) {
         const endpoint = currentState ? '/api/admin/unban' : '/api/admin/ban';
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}${endpoint}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, targetId: uid })
             });
             const r = await res.json();
@@ -3264,7 +2771,6 @@
         } catch(e) { showToast('Network error', '#ef4444'); }
     }
 
-    // ==================== ADMIN: INLINE BUTTONS ====================
     async function loadAdminInlineButtons() {
         const container = document.getElementById('admin-inline-buttons-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -3276,41 +2782,49 @@
                 return;
             }
             container.innerHTML = '';
-            r.buttons.forEach(b => {
-                const row = document.createElement('div');
-                row.style.cssText = 'display:flex; align-items:center; gap:8px; padding:8px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:10px; margin-bottom:8px;';
-                const styleLabel = b.style && b.style !== 'none' ? `[${b.style}]` : '';
-                row.innerHTML = `<div style="flex:1; overflow:hidden;"><div style="font-size:11px; color:var(--text-sub);">${sanitizeText(b.key)}</div><div style="font-weight:700; font-size:12.5px;">${sanitizeText(b.label)} <span style="color:var(--purple-accent);font-size:10px;">${styleLabel}</span></div></div><button class="glass-btn" style="width:auto; padding:6px 10px; font-size:11px;" onclick="adminEditInlineName('${b.key}')"><i class="fa-solid fa-pen"></i></button><button class="glass-btn" style="width:auto; padding:6px 10px; font-size:11px;" onclick="adminEditInlineStyle('${b.key}', '${b.style || 'none'}')"><i class="fa-solid fa-palette"></i></button>`;
-                container.appendChild(row);
-            });
+            for (let i = 0; i < r.buttons.length; i += 2) {
+                const rowDiv = document.createElement('div');
+                rowDiv.style.cssText = 'display:flex; gap:8px; margin-bottom:8px;';
+                for (let j = 0; j < 2 && i + j < r.buttons.length; j++) {
+                    const b = r.buttons[i + j];
+                    const btnEl = document.createElement('button');
+                    btnEl.className = 'glass-btn';
+                    btnEl.style.cssText = 'flex:1; padding:11px 6px; font-size:11.5px;';
+                    const styleKey = b.style && b.style !== 'none' ? b.style : '';
+                    if (styleKey === 'primary') btnEl.style.background = 'linear-gradient(135deg, #3b82f6, #1d4ed8)';
+                    else if (styleKey === 'success') btnEl.style.background = 'linear-gradient(135deg, #10b981, #047857)';
+                    else if (styleKey === 'danger') btnEl.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
+                    btnEl.innerText = b.label;
+                    btnEl.onclick = () => openInlineEditSheet(b.key, b.label, b.style || 'none');
+                    rowDiv.appendChild(btnEl);
+                }
+                if (r.buttons.length % 2 === 1 && i + 1 >= r.buttons.length) {
+                    const spacer = document.createElement('div');
+                    spacer.style.cssText = 'flex:1;';
+                    rowDiv.appendChild(spacer);
+                }
+                container.appendChild(rowDiv);
+            }
         } catch (e) {
             container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>';
         }
     }
-
-    function adminEditInlineName(key) {
-        const newName = prompt(`Enter new label for "${key}":`);
-        if (newName === null || newName.trim() === '') return;
-        saveInlineButtonUpdate(key, newName.trim(), null);
+    function openInlineEditSheet(key, label, style) {
+        const newLabel = prompt(`Edit label for "${key}":`, label);
+        if (newLabel === null) return;
+        const styleOptions = `Choose style:\n- primary (blue)\n- success (green)\n- danger (red)\n- none (default)\n\nCurrent: ${style}`;
+        const newStyle = prompt(styleOptions, style);
+        if (newStyle === null) return;
+        const styleClean = newStyle.trim().toLowerCase();
+        saveInlineButtonUpdate(key, newLabel.trim(), styleClean);
     }
-
-    function adminEditInlineStyle(key, currentStyle) {
-        const styles = ['primary', 'success', 'danger', 'none'];
-        const choice = prompt(`Select style for "${key}"\nOptions: ${styles.join(', ')}\nCurrent: ${currentStyle}`, currentStyle);
-        if (choice === null) return;
-        if (!styles.includes(choice.trim().toLowerCase())) return showToast('Invalid style', '#ef4444');
-        saveInlineButtonUpdate(key, null, choice.trim().toLowerCase());
-    }
-
     async function saveInlineButtonUpdate(key, newLabel, newStyle) {
         try {
             const payload = { adminId: sessionUserUid, key };
             if (newLabel) payload.label = newLabel;
             if (newStyle) payload.style = newStyle;
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/inline-buttons`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
             });
             const r = await res.json();
             if (r.success) {
@@ -3319,13 +2833,11 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function adminResetAllInline() {
         showConfirm('Reset All Inline', 'Reset all inline buttons to default?', async () => {
             try {
                 await fetch(`${ENGINE_API_ENDPOINT}/api/admin/inline-buttons/reset`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid })
                 });
                 showToast('All reset!', '#10b981');
@@ -3334,7 +2846,6 @@
         });
     }
 
-    // ==================== ADMIN: KEYBOARDS ====================
     async function loadAdminKeyboardLayout() {
         const container = document.getElementById('admin-keyboard-layout-view');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -3353,12 +2864,20 @@
                 rowDiv.style.cssText = 'display:flex; gap:6px; margin-bottom:8px;';
                 row.forEach((btn, cIdx) => {
                     const styleKey = r.styles?.[`${rIdx}_${cIdx}`];
-                    const styleLabel = styleKey ? ` [${styleKey}]` : '';
                     const b = document.createElement('button');
                     b.className = 'glass-btn';
-                    b.style.cssText = 'flex:1; padding:8px 4px; font-size:10.5px;';
-                    b.innerText = btn + styleLabel;
+                    b.style.cssText = 'flex:1; padding:12px 6px; font-size:11.5px;';
+                    if (styleKey === 'primary') b.style.background = 'linear-gradient(135deg, #3b82f6, #1d4ed8)';
+                    else if (styleKey === 'success') b.style.background = 'linear-gradient(135deg, #10b981, #047857)';
+                    else if (styleKey === 'danger') b.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
+                    b.innerText = btn.replace(/[\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]/gu, '').trim() || btn;
                     b.onclick = () => openKeyboardEditor(rIdx, cIdx);
+                    let longPressTimer = null;
+                    b.addEventListener('touchstart', () => {
+                        longPressTimer = setTimeout(() => { openKeyboardEditor(rIdx, cIdx); }, 600);
+                    });
+                    b.addEventListener('touchend', () => clearTimeout(longPressTimer));
+                    b.addEventListener('touchmove', () => clearTimeout(longPressTimer));
                     rowDiv.appendChild(b);
                 });
                 container.appendChild(rowDiv);
@@ -3367,7 +2886,6 @@
             container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>';
         }
     }
-
     function openKeyboardEditor(rIdx, cIdx) {
         const editor = document.getElementById('admin-keyboard-editor');
         const layout = window.__adminKbLayout || [];
@@ -3378,17 +2896,17 @@
                 <h4 style="font-size:13px; margin-bottom:10px;">✏️ Edit Button [Row ${rIdx + 1}, Col ${cIdx + 1}]</h4>
                 <p style="font-size:12px; color:var(--text-sub); margin-bottom:10px;">Current: <b>${sanitizeText(currentName)}</b></p>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'up')">⬆️ Up</button>
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'down')">⬇️ Down</button>
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'left')">⬅️ Left</button>
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'right')">➡️ Right</button>
+                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'up')"><i class="fa-solid fa-arrow-up"></i> Up</button>
+                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'down')"><i class="fa-solid fa-arrow-down"></i> Down</button>
+                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'left')"><i class="fa-solid fa-arrow-left"></i> Left</button>
+                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'right')"><i class="fa-solid fa-arrow-right"></i> Right</button>
                 </div>
                 <input type="text" id="kb-edit-name" class="glass-input" value="${sanitizeText(currentName)}" placeholder="Button name">
                 <select id="kb-edit-style" class="glass-input">
                     <option value="none" ${currentStyle==='none'?'selected':''}>No Style</option>
-                    <option value="primary" ${currentStyle==='primary'?'selected':''}>🔵 Primary</option>
-                    <option value="success" ${currentStyle==='success'?'selected':''}>🟢 Success</option>
-                    <option value="danger" ${currentStyle==='danger'?'selected':''}>🔴 Danger</option>
+                    <option value="primary" ${currentStyle==='primary'?'selected':''}>Primary (Blue)</option>
+                    <option value="success" ${currentStyle==='success'?'selected':''}>Success (Green)</option>
+                    <option value="danger" ${currentStyle==='danger'?'selected':''}>Danger (Red)</option>
                 </select>
                 <button class="glass-btn primary" onclick="adminSaveKeyboardButton(${rIdx}, ${cIdx})"><i class="fa-solid fa-save"></i> Save</button>
                 <button class="glass-btn" style="margin-top:6px;" onclick="document.getElementById('admin-keyboard-editor').innerHTML=''"><i class="fa-solid fa-xmark"></i> Close</button>
@@ -3396,12 +2914,10 @@
         `;
         editor.scrollIntoView({ behavior: 'smooth' });
     }
-
     async function adminMoveKeyboard(rIdx, cIdx, direction) {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/keyboard-layout/move`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, r: rIdx, c: cIdx, direction })
             });
             const r = await res.json();
@@ -3412,15 +2928,13 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function adminSaveKeyboardButton(rIdx, cIdx) {
         const newName = document.getElementById('kb-edit-name').value.trim();
         const newStyle = document.getElementById('kb-edit-style').value;
         if (!newName) return showToast('Enter a name', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/keyboard-layout/edit`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid, r: rIdx, c: cIdx, name: newName, style: newStyle })
             });
             const r = await res.json();
@@ -3431,28 +2945,22 @@
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function adminToggleKeyboardLayout() {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/keyboard-layout/toggle`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid })
             });
             const r = await res.json();
-            if (r.success) {
-                showToast('Layout toggled!', '#10b981');
-                loadAdminKeyboardLayout();
-            } else showToast(r.error || 'Failed', '#ef4444');
+            if (r.success) { showToast('Layout toggled!', '#10b981'); loadAdminKeyboardLayout(); }
+            else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
-
     async function adminResetKeyboard() {
         showConfirm('Reset Keyboard', 'Reset reply keyboard to default?', async () => {
             try {
                 await fetch(`${ENGINE_API_ENDPOINT}/api/admin/keyboard-layout/reset`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid })
                 });
                 showToast('Keyboard reset!', '#10b981');
@@ -3460,12 +2968,10 @@
             } catch (e) { showToast('Failed', '#ef4444'); }
         });
     }
-
     async function adminPreviewKeyboard() {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/keyboard-layout/preview`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ adminId: sessionUserUid })
             });
             const r = await res.json();
@@ -3474,7 +2980,6 @@
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
 
-    // ==================== ADMIN: ERROR LOGS ====================
     async function loadErrorLogs() {
         const container = document.getElementById('admin-error-logs-list');
         container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Loading...</p>';
@@ -3496,13 +3001,11 @@
             container.innerHTML = '<p style="font-size:11.5px; color:var(--text-sub); text-align:center;">Error loading.</p>';
         }
     }
-
     async function adminClearErrorLogs() {
         showConfirm('Clear Logs', 'Clear all error logs?', async () => {
             try {
                 await fetch(`${ENGINE_API_ENDPOINT}/api/admin/error-logs/clear`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid })
                 });
                 showToast('Logs cleared!', '#10b981');
@@ -3511,7 +3014,6 @@
         });
     }
 
-    // ==================== ADMIN: BOT MESSAGES ====================
     async function loadBotMessages() {
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/messages?adminId=${sessionUserUid}`);
@@ -3532,7 +3034,6 @@
             }
         } catch (e) { console.warn('Messages load failed:', e); }
     }
-
     async function adminSaveBotMessages() {
         const payload = {
             adminId: sessionUserUid,
@@ -3550,9 +3051,7 @@
         };
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/messages`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
             });
             const r = await res.json();
             if (r.success) showToast('All messages saved!', '#10b981');
@@ -3560,17 +3059,14 @@
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
 
-    // ==================== ADMIN: TRANSFER OWNERSHIP ====================
     async function adminTransferOwnership() {
         const newUid = document.getElementById('admin-new-owner-uid').value.trim();
         if (!newUid) return showToast('Enter new owner ID', '#ef4444');
         if (String(newUid) === String(sessionUserUid)) return showToast('Already you are the owner', '#ef4444');
-
         showConfirm('⚠️ CRITICAL', `Transfer bot ownership to ${newUid}? You will lose admin access!`, async () => {
             try {
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/transfer-ownership`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminId: sessionUserUid, newOwnerId: newUid })
                 });
                 const r = await res.json();
