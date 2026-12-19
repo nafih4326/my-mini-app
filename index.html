@@ -63,19 +63,24 @@
         .glass-btn.warning { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--yellow-accent); }
         .glass-btn:active { transform: scale(0.97); }
         .glass-btn.round { border-radius: 50%; width: 54px; height: 54px; padding: 0; flex: 0 0 54px; }
-        .wallet-balance-card { position: relative; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-lg); padding: 24px 20px; margin-bottom: 14px; text-align: center; backdrop-filter: blur(30px); box-shadow: 0 12px 40px rgba(16, 185, 129, 0.15); overflow: hidden; }
-        .wallet-balance-label { font-size: 11px; color: var(--text-sub); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-        .wallet-balance-amount { font-size: 42px; font-weight: 800; color: var(--green-accent); margin: 10px 0; letter-spacing: -1px; text-shadow: 0 0 30px rgba(16, 185, 129, 0.4); }
+
+        /* ============ WALLET BALANCE CARD (BLACK BG + WHITE BOLD TEXT) ============ */
+        .wallet-balance-card { position: relative; background: #000000; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-lg); padding: 24px 20px; margin-bottom: 14px; text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); overflow: hidden; }
+        .wallet-balance-label { font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .wallet-balance-amount { font-size: 42px; font-weight: 800; color: #ffffff; margin: 10px 0; letter-spacing: -1px; }
         .refresh-icon-btn { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; font-size: 14px; transition: all 0.2s; }
         .refresh-icon-btn:active { transform: scale(0.92); }
         .refresh-icon-btn.spinning i { animation: spin 0.8s linear infinite; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .upi-card { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.06)); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: var(--radius-md); margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
-        .upi-card:active { transform: scale(0.98); }
-        .upi-card-left { display: flex; align-items: center; gap: 12px; flex: 1; overflow: hidden; }
-        .upi-icon-circle { width: 42px; height: 42px; border-radius: 50%; background: rgba(139, 92, 246, 0.2); color: var(--purple-accent); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
-        .upi-card-value { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .upi-card-sub { font-size: 10.5px; color: var(--text-sub); margin-top: 2px; }
+
+        /* ============ UPI SIMPLE BOX CARD ============ */
+        .upi-simple-card { display: flex; justify-content: space-between; align-items: center; padding: 18px 16px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.08)); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: var(--radius-md); margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
+        .upi-simple-card:active { transform: scale(0.98); background: rgba(139, 92, 246, 0.18); }
+        .upi-simple-left { display: flex; align-items: center; gap: 12px; }
+        .upi-icon-circle { width: 42px; height: 42px; border-radius: 50%; background: rgba(139, 92, 246, 0.22); color: var(--purple-accent); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+        .upi-simple-title { font-size: 14.5px; font-weight: 800; color: #fff; letter-spacing: 0.3px; }
+        .upi-simple-sub { font-size: 10.5px; color: var(--text-sub); margin-top: 2px; }
+
         .withdraw-quick-input { font-size: 36px; font-weight: 800; text-align: center; color: var(--green-accent); background: transparent; border: none; outline: none; width: 100%; margin: 8px 0; }
         .withdraw-limits { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); padding: 0 4px; margin-bottom: 12px; }
         .gpay-search-result { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 8px; cursor: pointer; }
@@ -110,7 +115,7 @@
         .back-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--glass-base); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; cursor: pointer; flex-shrink: 0; }
         .chat-pay-page { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 500px; height: 100dvh; background: var(--bg); z-index: 3000; display: none; flex-direction: column; }
         .chat-pay-page.active { display: flex; }
-        .chat-header { padding: 14px 18px; background: rgba(0,0,0,0.4); backdrop-filter: blur(30px); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between; }
+        .chat-header { padding: 14px 18px; background: rgba(0,0,0,0.4); backdrop-filter: blur(30px); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between; position: relative; }
         .chat-body { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
         .chat-text-msg { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border); padding: 11px 15px; border-radius: 16px 16px 4px 16px; max-width: 78%; align-self: flex-end; font-size: 13px; line-height: 1.4; word-break: break-word; }
         .chat-bubble-card { background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); border: 1px solid var(--glass-border-bright); border-radius: 18px; padding: 16px; max-width: 80%; align-self: flex-end; }
@@ -119,6 +124,9 @@
         .glass-modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(14px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .glass-modal.active { display: flex; }
         .modal-body { background: rgba(10, 10, 10, 0.97); border: 1px solid var(--glass-border-bright); width: 100%; max-width: 380px; border-radius: 24px; padding: 22px; max-height: 90vh; overflow-y: auto; }
+        /* ============ UPI POPUP WITH TRANSPARENT BLUR ============ */
+        .glass-modal.upi-blur-modal { background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%); }
+        .glass-modal.upi-blur-modal .modal-body { background: rgba(15, 15, 18, 0.55); backdrop-filter: blur(30px) saturate(200%); -webkit-backdrop-filter: blur(30px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
         .success-anim { width: 90px; height: 90px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); border: 3px solid var(--green-accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px auto; animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .success-anim i { font-size: 42px; color: var(--green-accent); }
         @keyframes successPop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -135,6 +143,8 @@
         .admin-section.active { display: block; }
         .admin-section-title { font-size: 14px; font-weight: 800; margin: 4px 0 12px 0; display: flex; align-items: center; gap: 8px; }
         .admin-section-title i { color: var(--red-brand); }
+        /* ============ ADMIN GLASS TITLE ============ */
+        .admin-glass-title { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px; font-size: 14.5px; font-weight: 800; color: var(--red-brand); box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08); }
         .admin-toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--glass-base); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 9px; }
         .admin-toggle-row span { font-size: 12.5px; font-weight: 600; }
         .switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
@@ -178,6 +188,29 @@
         .reward-item-amt { font-weight: 800; font-size: 14px; flex-shrink: 0; }
         .task-admin-row { padding: 13px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; margin-bottom: 9px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .task-admin-row:active { background: var(--glass-hover); transform: scale(0.99); }
+
+        /* ============ THREE-DOT MENU POPUP (TRANSPARENT BLUR) ============ */
+        .chat-3dot-menu { position: absolute; top: 62px; right: 14px; z-index: 4000; background: rgba(15, 15, 18, 0.55); backdrop-filter: blur(28px) saturate(200%); -webkit-backdrop-filter: blur(28px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px; padding: 6px; min-width: 180px; box-shadow: 0 16px 48px rgba(0,0,0,0.6); display: none; animation: menuSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+        .chat-3dot-menu.active { display: block; }
+        @keyframes menuSlide { from { opacity: 0; transform: translateY(-8px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .chat-3dot-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-size: 13px; font-weight: 600; color: #fff; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+        .chat-3dot-item:active { background: rgba(255, 255, 255, 0.1); }
+        .chat-3dot-item i { width: 18px; text-align: center; font-size: 14px; }
+        .chat-3dot-item.danger { color: #f87171; }
+        .chat-3dot-item.danger i { color: #f87171; }
+
+        /* ============ PAYMENT NOTE (WHITE TILTED CARD) ============ */
+        .payment-note-card { background: #fefefe; color: #1a1a1a; padding: 12px 16px; border-radius: 12px; max-width: 70%; align-self: flex-end; margin-top: -6px; margin-right: 8px; font-size: 12px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.35); transform: rotate(-1.5deg); position: relative; }
+        .payment-note-card::before { content: ""; position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 32px; height: 6px; background: rgba(0,0,0,0.12); border-radius: 3px; }
+        .payment-note-card i { color: #d97706; margin-right: 6px; }
+
+        /* ============ PROFILE HISTORY POPUP (TRANSPARENT BLUR) ============ */
+        .glass-modal.history-blur-modal { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); }
+        .glass-modal.history-blur-modal .modal-body { background: rgba(15, 15, 18, 0.6); backdrop-filter: blur(30px) saturate(200%); -webkit-backdrop-filter: blur(30px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.16); }
+
+        .tick-approve { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); color: #10b981; font-size: 12px; border: 1.5px solid #10b981; }
+        .tick-reject { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(239, 68, 68, 0.2); color: #f87171; font-size: 12px; border: 1.5px solid #f87171; }
+
         ::-webkit-scrollbar { width: 0; height: 0; }
     </style>
 </head>
@@ -216,12 +249,12 @@
             <div class="wallet-balance-amount" id="lbl-wallet-bal">₹0.00</div>
         </div>
 
-        <div class="upi-card" onclick="openUpiSheet()">
-            <div class="upi-card-left">
-                <div class="upi-icon-circle"><i class="fa-solid fa-link"></i></div>
-                <div style="overflow:hidden;">
-                    <div class="upi-card-value" id="wallet-upi-display">Not linked</div>
-                    <div class="upi-card-sub">Tap to withdraw / edit UPI</div>
+        <div class="upi-simple-card" onclick="openUpiSheet()">
+            <div class="upi-simple-left">
+                <div class="upi-icon-circle"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                <div>
+                    <div class="upi-simple-title">UPI</div>
+                    <div class="upi-simple-sub">Tap to view / edit / withdraw</div>
                 </div>
             </div>
             <i class="fa-solid fa-chevron-right" style="color:var(--text-sub)"></i>
@@ -287,7 +320,7 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-sub)"></i>
         </div>
 
-        <div id="admin-terminal-btn" class="menu-list-link" style="display:none; margin-top:16px; border-color:var(--red-brand);" onclick="openSubPage('page-admin-control-hub')">
+        <div id="admin-terminal-btn" class="menu-list-link" style="display:none; margin-top:16px; border-color:var(--red-brand);" onclick="openAdminPanel()">
             <div><i class="fa-solid fa-user-shield" style="color:var(--red-brand); margin-right:10px;"></i> Admin Control Panel <span id="admin-badge-inline" style="display:none;background:var(--red-brand);color:white;font-size:9px;padding:2px 7px;border-radius:8px;margin-left:5px;">OWNER</span></div>
             <i class="fa-solid fa-chevron-right" style="color:var(--red-brand)"></i>
         </div>
@@ -333,9 +366,10 @@
     <div id="admin-code-edit-content"></div>
 </div>
 
-<div id="modal-upi-sheet" class="glass-modal">
+<!-- ============ UPI POPUP WITH TRANSPARENT BLUR ============ -->
+<div id="modal-upi-sheet" class="glass-modal upi-blur-modal">
     <div class="modal-body">
-        <h3 style="font-size:15px; margin-bottom:16px;"><i class="fa-solid fa-link" style="color:var(--purple-accent);"></i> UPI & Withdrawal</h3>
+        <h3 style="font-size:15px; margin-bottom:16px;"><i class="fa-solid fa-indian-rupee-sign" style="color:var(--purple-accent);"></i> UPI & Withdrawal</h3>
         <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:6px; text-transform:uppercase; font-weight:700;">Your UPI ID</label>
         <input type="text" id="upi-sheet-input" class="glass-input" placeholder="example@upi">
         <button class="glass-btn" onclick="saveUpiFromSheet()" style="margin-bottom:16px;"><i class="fa-solid fa-save"></i> Save UPI</button>
@@ -352,6 +386,37 @@
                     <button class="glass-btn danger" style="width:auto; padding:12px 28px; border-radius:14px;" onclick="closeModal('modal-upi-sheet')"><i class="fa-solid fa-xmark"></i> Cancel</button>
                     <button class="glass-btn success" style="width:auto; padding:12px 28px; border-radius:14px;" onclick="submitWithdrawFromUpiSheet()"><i class="fa-solid fa-check"></i> Confirm</button>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ PROFILE HISTORY POPUP (TRANSPARENT BLUR) ============ -->
+<div id="modal-history-detail" class="glass-modal history-blur-modal">
+    <div class="modal-body" id="modal-history-detail-body"></div>
+</div>
+
+<!-- ============ BLOCKED USERS LIST MODAL ============ -->
+<div id="modal-blocked-list" class="glass-modal history-blur-modal">
+    <div class="modal-body">
+        <h3 style="font-size:15px; margin-bottom:14px;"><i class="fa-solid fa-ban" style="color:#f87171;"></i> Blocked Users</h3>
+        <div id="blocked-users-list-container"></div>
+        <button class="glass-btn" style="margin-top:10px;" onclick="closeModal('modal-blocked-list')">Close</button>
+    </div>
+</div>
+
+<!-- ============ ADMIN VERIFICATION MODAL ============ -->
+<div id="modal-admin-verify" class="glass-modal history-blur-modal">
+    <div class="modal-body">
+        <div style="text-align:center;">
+            <div class="success-anim" style="background:rgba(59,130,246,0.15); border-color:var(--blue-accent);"><i class="fa-solid fa-shield-halved" style="color:var(--blue-accent);"></i></div>
+            <h3 style="font-size:16px; margin-bottom:6px;">Admin Verification</h3>
+            <p style="font-size:12px; color:var(--text-sub); margin-bottom:16px;">Confirm you want to open the Admin Panel.</p>
+            <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px; text-align:left;">Enter your Telegram ID to verify</label>
+            <input type="tel" inputmode="numeric" id="admin-verify-input" class="glass-input" placeholder="Your Telegram User ID">
+            <div style="display:flex; gap:9px;">
+                <button class="glass-btn" onclick="closeModal('modal-admin-verify')">Cancel</button>
+                <button class="glass-btn primary" onclick="verifyAdminAccess()"><i class="fa-solid fa-check"></i> Verify</button>
             </div>
         </div>
     </div>
@@ -377,9 +442,13 @@
                 <div id="chat-user-uid" style="font-size:10.5px; color:var(--text-sub);">UID: 000000</div>
             </div>
         </div>
-        <button id="btn-block-user" class="glass-btn danger" style="width:auto; padding:7px 12px; font-size:11.5px;" onclick="toggleBlockUser()">
-            <i class="fa-solid fa-ban"></i> Block
-        </button>
+        <div class="back-circle-btn" onclick="toggle3DotMenu(event)"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+        <!-- Three dot popup menu -->
+        <div id="chat-3dot-menu" class="chat-3dot-menu">
+            <div class="chat-3dot-item" onclick="menuRefreshChat()"><i class="fa-solid fa-rotate-right" style="color:#3b82f6;"></i> Refresh</div>
+            <div class="chat-3dot-item" onclick="menuSearchChat()"><i class="fa-solid fa-magnifying-glass" style="color:#f59e0b;"></i> Search</div>
+            <div class="chat-3dot-item danger" onclick="menuBlockUser()"><i class="fa-solid fa-ban"></i> Block</div>
+        </div>
     </div>
     <div class="chat-body" id="chat-messages-container"></div>
     <div id="chat-blocked-notice" class="blocked-banner-bar" style="display:none; margin:0 18px 8px 18px;">
@@ -392,8 +461,42 @@
         </div>
         <div class="chat-input-row">
             <input type="tel" inputmode="decimal" id="chat-pay-amount-input" class="glass-input" style="margin-bottom:0;" placeholder="Amount (₹)">
-            <button class="glass-btn primary" style="width:auto; padding:13px 20px; font-weight:800;" onclick="submitQuickPayTransfer()"><i class="fa-solid fa-indian-rupee-sign"></i> Pay</button>
+            <button class="glass-btn primary" style="width:auto; padding:13px 20px; font-weight:800;" onclick="openPayWithNotePage()"><i class="fa-solid fa-indian-rupee-sign"></i> Pay</button>
         </div>
+    </div>
+</div>
+
+<!-- ============ PAY WITH NOTE PAGE (SCREENSHOT 2 STYLE) ============ -->
+<div id="page-pay-with-note" class="chat-pay-page">
+    <div class="chat-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div class="back-circle-btn" onclick="closePayWithNotePage()"><i class="fa-solid fa-chevron-left"></i></div>
+            <div id="pwn-user-avatar" style="width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--blue-accent),var(--red-brand)); display:flex; align-items:center; justify-content:center; font-weight:800;">U</div>
+            <div>
+                <div id="pwn-user-title" style="font-weight:800; font-size:14.5px;">User Name</div>
+                <div id="pwn-user-uid" style="font-size:10.5px; color:var(--text-sub);">UID: 000000</div>
+            </div>
+        </div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 20px; gap: 14px;">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-accent), var(--red-brand)); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; color:#fff;" id="pwn-big-avatar">U</div>
+        <div style="text-align:center;">
+            <div id="pwn-pay-to-name" style="font-size:14px; color:var(--text-sub); font-weight:600;">Paying to</div>
+            <div id="pwn-pay-to-user" style="font-size:16px; font-weight:800; margin-top:4px;">User</div>
+        </div>
+        <div style="width:100%; max-width:320px; text-align:center; margin-top: 10px;">
+            <div style="font-size:44px; font-weight:800; color:#fff; letter-spacing:-1px;">₹<span id="pwn-amount-display">0</span></div>
+        </div>
+        <div style="width:100%; max-width:320px;">
+            <input type="tel" inputmode="decimal" id="pwn-amount-input" class="glass-input" placeholder="Enter amount" style="text-align:center; font-size:22px; font-weight:800;">
+        </div>
+    </div>
+    <div class="chat-footer-bar">
+        <div class="chat-input-row" style="margin-bottom:10px;">
+            <input type="text" id="pwn-note-input" class="glass-input" style="margin-bottom:0;" placeholder="Add a note (what's this for?)">
+            <i class="fa-solid fa-paperclip" style="color:var(--text-sub); font-size:16px;"></i>
+        </div>
+        <button class="glass-btn primary" onclick="confirmPayWithNote()" style="padding:15px; font-size:15px; font-weight:800;">Pay now</button>
     </div>
 </div>
 
@@ -450,7 +553,7 @@
 <div id="page-admin-control-hub" class="full-sub-page">
     <div class="sub-page-header">
         <div class="back-circle-btn" onclick="closeSubPage('page-admin-control-hub')"><i class="fa-solid fa-chevron-left"></i></div>
-        <h3 style="font-size:16.5px; font-weight:800; color:var(--red-brand);">Admin Panel</h3>
+        <div class="admin-glass-title"><i class="fa-solid fa-user-shield"></i> Admin Panel</div>
     </div>
 
     <div id="admin-main-menu">
@@ -462,7 +565,7 @@
         </div>
         <h4 class="admin-section-title"><i class="fa-solid fa-sliders"></i> Control Modules</h4>
         <div class="admin-menu-grid">
-            <div class="admin-menu-btn" onclick="openAdminSection('registered_users')"><i class="fa-solid fa-address-book" style="color:var(--green-accent);"></i><span>List</span></div>
+            <div class="admin-menu-btn" onclick="openAdminSection('registered_users')"><i class="fa-solid fa-address-book" style="color:var(--green-accent);"></i><span>Registered Users List</span></div>
             <div class="admin-menu-btn" onclick="openAdminSection('categories')"><i class="fa-solid fa-tags" style="color:var(--purple-accent);"></i><span>Categories</span></div>
             <div class="admin-menu-btn" onclick="openAdminSection('tasks')"><i class="fa-solid fa-list-check" style="color:var(--green-accent);"></i><span>Tasks</span></div>
             <div class="admin-menu-btn" onclick="openAdminSection('withdrawals')"><i class="fa-solid fa-money-bill-transfer" style="color:var(--yellow-accent);"></i><span>Withdrawals</span></div>
@@ -483,11 +586,10 @@
         </div>
     </div>
 
+    <!-- SINGLE BACK BUTTON - No double back -->
     <div id="admin-section-registered_users" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-address-book"></i> List</h3>
-        </div>
+        <div class="admin-section-title" style="margin-bottom:14px;"><i class="fa-solid fa-address-book"></i> Registered Users List</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back to Admin Panel</button>
         <div class="glass-card" style="padding:12px;">
             <div class="search-box-wrapper" style="margin-bottom:0;">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -513,10 +615,8 @@
     </div>
 
     <div id="admin-section-categories" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-tags"></i> Categories</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-tags"></i> Categories</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">➕ Add Category</h4>
             <input type="text" id="admin-new-category" class="glass-input" placeholder="e.g. YouTube, Telegram">
@@ -529,10 +629,8 @@
     </div>
 
     <div id="admin-section-tasks" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-list-check"></i> Tasks Manager</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-list-check"></i> Tasks Manager</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">➕ Create New Task</h4>
             <input type="text" id="admin-task-title" class="glass-input" placeholder="Task Title">
@@ -544,16 +642,14 @@
             <button class="glass-btn primary" onclick="adminCreateTask()"><i class="fa-solid fa-plus"></i> Deploy Task</button>
         </div>
         <div class="glass-card">
-            <h4 style="font-size:13px; margin-bottom:10px;">📋 Active Tasks</h4>
+            <h4 style="font-size:13px; margin-bottom:10px;">📋 Active Tasks (Tap to edit)</h4>
             <div id="admin-task-list"></div>
         </div>
     </div>
 
     <div id="admin-section-withdrawals" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-money-bill-transfer"></i> Withdrawals</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-money-bill-transfer"></i> Withdrawals</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <span style="font-size:13px; font-weight:700;">Pending Requests</span>
@@ -564,10 +660,8 @@
     </div>
 
     <div id="admin-section-broadcast" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-bullhorn"></i> Broadcast</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-bullhorn"></i> Broadcast</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">📣 Send Broadcast</h4>
             <textarea id="admin-bc-text" class="glass-input" style="min-height:100px; resize:vertical;" placeholder="Type your broadcast message..."></textarea>
@@ -576,10 +670,8 @@
     </div>
 
     <div id="admin-section-vouchers" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-ticket"></i> Gift Codes</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-ticket"></i> Gift Codes</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">➕ Create Gift Code</h4>
             <input type="text" id="adm-vch-code" class="glass-input" placeholder="Code (e.g. EXTRA50)">
@@ -594,10 +686,8 @@
     </div>
 
     <div id="admin-section-banners" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-images"></i> Banners</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-images"></i> Banners</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">➕ Add New Banner</h4>
             <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">Choose Image</label>
@@ -613,10 +703,8 @@
     </div>
 
     <div id="admin-section-channels" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-tower-broadcast"></i> Channels</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-tower-broadcast"></i> Channels</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">📢 Set Mandatory Join Channel</h4>
             <input type="text" id="admin-ch-name" class="glass-input" placeholder="Channel Name">
@@ -631,10 +719,8 @@
     </div>
 
     <div id="admin-section-gateways" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-credit-card"></i> Payment Gateways</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-credit-card"></i> Payment Gateways</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">➕ Add Custom Gateway</h4>
             <input type="text" id="admin-gw-name" class="glass-input" placeholder="Gateway Name (e.g. paytm)">
@@ -649,10 +735,8 @@
     </div>
 
     <div id="admin-section-settings" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-gears"></i> Bot Settings</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-gears"></i> Bot Settings</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">🤖 System Controls</h4>
             <div class="admin-toggle-row"><span>🟢 Bot Status (ON/OFF)</span><label class="switch"><input type="checkbox" id="set-bot-status" checked><span class="slider"></span></label></div>
@@ -675,10 +759,8 @@
     </div>
 
     <div id="admin-section-bans" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-ban"></i> Ban Manager</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-ban"></i> Ban Manager</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">🚫 Ban a User</h4>
             <input type="tel" inputmode="numeric" id="admin-ban-uid" class="glass-input" placeholder="User ID to ban">
@@ -696,10 +778,8 @@
     </div>
 
     <div id="admin-section-admins" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-user-shield"></i> Sub-Admins</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-user-shield"></i> Sub-Admins</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">➕ Add Sub-Admin</h4>
             <input type="tel" inputmode="numeric" id="admin-new-subadm" class="glass-input" placeholder="User ID">
@@ -712,10 +792,8 @@
     </div>
 
     <div id="admin-section-msg_user" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-comment-dots"></i> Message User</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-comment-dots"></i> Message User</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">💬 Send Direct Message</h4>
             <input type="tel" inputmode="numeric" id="admin-msg-uid" class="glass-input" placeholder="Target User ID">
@@ -725,10 +803,8 @@
     </div>
 
     <div id="admin-section-inline_customizer" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-palette"></i> Inline Buttons</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-palette"></i> Inline Buttons</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:6px;">🎨 Inline Button Customizer</h4>
             <p style="font-size:11px; color:var(--text-sub); margin-bottom:12px;"><i class="fa-solid fa-hand-pointer"></i> Tap any button to edit</p>
@@ -738,10 +814,8 @@
     </div>
 
     <div id="admin-section-keyboards" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-keyboard"></i> Reply Keyboard</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-keyboard"></i> Reply Keyboard</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:6px;">⌨️ Current Layout</h4>
             <p style="font-size:11px; color:var(--text-sub); margin-bottom:12px;"><i class="fa-solid fa-hand-pointer"></i> Tap any button to edit / move / style</p>
@@ -754,10 +828,8 @@
     </div>
 
     <div id="admin-section-error_logs" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-triangle-exclamation"></i> Error Logs</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Error Logs</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <h4 style="font-size:13px; margin:0;">⚠️ Real-time Error Logs</h4>
@@ -769,10 +841,8 @@
     </div>
 
     <div id="admin-section-messages" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-message"></i> Bot Messages</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-message"></i> Bot Messages</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px;">📝 Customize Bot Texts</h4>
             <p style="font-size:11.5px; color:var(--text-sub); margin-bottom:12px;">Placeholders: <code>{username}</code>, <code>{amount}</code>, <code>{balance}</code></p>
@@ -803,10 +873,8 @@
     </div>
 
     <div id="admin-section-transfer" class="admin-section">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-            <div class="back-circle-btn" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i></div>
-            <h3 class="admin-section-title" style="margin:0;"><i class="fa-solid fa-crown"></i> Transfer Ownership</h3>
-        </div>
+        <div class="admin-section-title"><i class="fa-solid fa-crown"></i> Transfer Ownership</div>
+        <button class="glass-btn" style="margin-bottom:12px; width:auto; padding:8px 14px; font-size:12px;" onclick="closeAdminSection()"><i class="fa-solid fa-chevron-left"></i> Back</button>
         <div class="glass-card" style="border-color:var(--red-brand);">
             <h4 style="font-size:13px; margin-bottom:10px; color:var(--red-brand);">⚠️ Danger Zone</h4>
             <p style="font-size:11.5px; color:var(--text-sub); margin-bottom:14px;">Transfer full bot ownership. You will lose admin access immediately.</p>
@@ -905,9 +973,29 @@
     function copyUserUID() { navigator.clipboard.writeText(String(sessionUserUid)); showToast('UID Copied!', '#3b82f6'); }
     function copyReferLink() { navigator.clipboard.writeText(document.getElementById('txt-refer-link-box').value); showToast('Referral link copied!', '#3b82f6'); }
 
+    // ============ ADMIN VERIFICATION ============
+    function openAdminPanel() {
+        if (!isRealAdmin) { showToast('⛔ Access Denied', '#ef4444'); return; }
+        // Show verification
+        document.getElementById('admin-verify-input').value = '';
+        openModal('modal-admin-verify');
+    }
+    function verifyAdminAccess() {
+        const input = document.getElementById('admin-verify-input').value.trim();
+        if (String(input) !== String(sessionUserUid)) {
+            showToast('❌ ID mismatch. Verification failed.', '#ef4444');
+            return;
+        }
+        closeModal('modal-admin-verify');
+        openSubPage('page-admin-control-hub');
+    }
+
     function cacheUserProfile(uid, name, photo) {
         if (!uid) return;
         userProfileCache[uid] = { name: name || 'User', photo: photo || null };
+    }
+    function saveProfileCache() {
+        try { localStorage.setItem('user_profile_cache', JSON.stringify(userProfileCache)); } catch(e) {}
     }
     function getUserAvatarHTML(uid, name, size = 46) {
         const cached = userProfileCache[uid];
@@ -980,9 +1068,9 @@
         document.getElementById('txt-refer-link-box').value = `https://t.me/ExtraEarnBot?start=${sessionUserUid}`;
         loadProfileAvatar();
         try {
-            quickPayContacts = JSON.parse(localStorage.getItem('quickpay_contacts') || '[]');
-            quickPayThreads = JSON.parse(localStorage.getItem('quickpay_threads') || '{}');
-            blockedUsersList = JSON.parse(localStorage.getItem('blocked_users_list') || '[]');
+            quickPayContacts = JSON.parse(localStorage.getItem('quickpay_contacts_' + sessionUserUid) || '[]');
+            quickPayThreads = JSON.parse(localStorage.getItem('quickpay_threads_' + sessionUserUid) || '{}');
+            blockedUsersList = JSON.parse(localStorage.getItem('blocked_users_list_' + sessionUserUid) || '[]');
             userProfileCache = JSON.parse(localStorage.getItem('user_profile_cache') || '{}');
         } catch(e) {}
         if (sessionUserPhoto) {
@@ -998,7 +1086,7 @@
             checkAdminAccess(),
             saveProfilePicToDB()
         ]);
-        fetchUserData();
+        fetchUserData(true);
     });
 
     async function saveProfilePicToDB() {
@@ -1010,9 +1098,6 @@
                 body: JSON.stringify({ userId: sessionUserUid, photoUrl: sessionUserPhoto, name: sessionUserName, username: sessionUsername })
             });
         } catch(e) { console.warn('Profile pic save failed', e); }
-    }
-    function saveProfileCache() {
-        try { localStorage.setItem('user_profile_cache', JSON.stringify(userProfileCache)); } catch(e) {}
     }
     function loadProfileAvatar() {
         const img = document.getElementById('prof-avatar-node');
@@ -1048,13 +1133,8 @@
             const data = await res.json();
             if (data.success && data.user) {
                 const bal = Number(data.user.balance || 0);
-                animateBalanceTo(bal);
+                if (animate) animateBalanceTo(bal); else setBalanceInstant(bal);
                 if (data.user.name) document.getElementById('prof-name-node').innerText = data.user.name;
-                const upiDisplay = document.getElementById('wallet-upi-display');
-                if (upiDisplay) {
-                    const upiVal = data.user.upi && data.user.upi !== 'not_linked' ? data.user.upi : 'Not linked';
-                    upiDisplay.innerText = upiVal;
-                }
                 const nameNode = document.getElementById('prof-name-node');
                 if (nameNode && data.user.verified) {
                     if (!nameNode.querySelector('.blue-tick-badge')) {
@@ -1063,7 +1143,6 @@
                 }
                 try {
                     localStorage.setItem('cached_balance_' + sessionUserUid, String(bal));
-                    localStorage.setItem('cached_name_' + sessionUserUid, data.user.name || '');
                 } catch(e) {}
                 window.__userData = data.user;
             }
@@ -1203,7 +1282,6 @@
         const container = document.getElementById('home-tasks-container');
         if (!container) return;
         let filtered = allTasksCache.filter(t => t.active !== false);
-        filtered = filtered.filter(t => !t.targetUserId || t.targetUserId === sessionUserUid);
         if (selectedCategory && selectedCategory !== 'All') {
             filtered = filtered.filter(t => t.category === selectedCategory);
         }
@@ -1302,32 +1380,17 @@
                     const badge = document.getElementById('admin-badge-inline');
                     if (badge) badge.style.display = 'inline-block';
                 }
-                try {
-                    localStorage.setItem('cached_isAdmin_' + sessionUserUid, 'true');
-                    localStorage.setItem('cached_isOwner_' + sessionUserUid, String(isOwnerUser));
-                } catch(e) {}
                 renderAdminBannerList();
             } else {
                 isRealAdmin = false; isOwnerUser = false;
                 document.getElementById('admin-terminal-btn').style.display = 'none';
-                try { localStorage.removeItem('cached_isAdmin_' + sessionUserUid); } catch(e) {}
             }
         } catch (err) {
-            try {
-                const cachedAdmin = localStorage.getItem('cached_isAdmin_' + sessionUserUid);
-                if (cachedAdmin === 'true') {
-                    isRealAdmin = true;
-                    isOwnerUser = localStorage.getItem('cached_isOwner_' + sessionUserUid) === 'true';
-                    document.getElementById('admin-terminal-btn').style.display = 'flex';
-                    if (isOwnerUser) {
-                        const badge = document.getElementById('admin-badge-inline');
-                        if (badge) badge.style.display = 'inline-block';
-                    }
-                }
-            } catch(e) {}
+            console.warn('Admin check failed', err);
         }
     }
 
+    // ============ QUICK PAY ============
     function renderQuickPayPeopleGrid(filterQuery = '') {
         const container = document.getElementById('quickpay-people-container');
         if (!container) return;
@@ -1386,7 +1449,8 @@
                 const res = await fetch(`${ENGINE_API_ENDPOINT}/api/user/${q}`);
                 const r = await res.json();
                 if (r.success && r.user && r.user.name && r.user.name !== 'Unknown') {
-                    matchedUsers.push({ id: r.user.id, name: r.user.name, photo: userProfileCache[r.user.id]?.photo });
+                    if (r.user.photo) cacheUserProfile(r.user.id, r.user.name, r.user.photo);
+                    matchedUsers.push({ id: r.user.id, name: r.user.name, photo: r.user.photo || userProfileCache[r.user.id]?.photo });
                 }
             } catch(e) {}
         } else {
@@ -1398,17 +1462,6 @@
                     matchedUsers.push({ id: u.id, name: u.name, photo: userProfileCache[u.id]?.photo });
                 }
             });
-            if (matchedUsers.length === 0) {
-                try {
-                    const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/users/list?adminId=${sessionUserUid}&page=0&limit=50`);
-                    const r = await res.json();
-                    if (r.success && r.users) {
-                        r.users.filter(u => (u.name || '').toLowerCase().includes(lower)).slice(0, 10).forEach(u => {
-                            matchedUsers.push({ id: u.id, name: u.name, photo: userProfileCache[u.id]?.photo });
-                        });
-                    }
-                } catch(e) {}
-            }
         }
         if (matchedUsers.length === 0) {
             resultsDiv.innerHTML = `<div class="glass-card" style="text-align:center; padding:22px; color:var(--text-sub); font-size:12.5px;">
@@ -1457,44 +1510,117 @@
     }
     function closeQuickPayChat() {
         document.getElementById('page-quickpay-chat').classList.remove('active');
+        document.getElementById('chat-3dot-menu').classList.remove('active');
         currentActiveChatContact = null;
     }
     function updateBlockStatusUI() {
         if (!currentActiveChatContact) return;
         const isBlocked = blockedUsersList.includes(currentActiveChatContact.uid);
-        const blockBtn = document.getElementById('btn-block-user');
         const blockedNotice = document.getElementById('chat-blocked-notice');
         const footerControls = document.getElementById('chat-footer-controls');
         if (isBlocked) {
-            blockBtn.innerHTML = `<i class="fa-solid fa-lock-open"></i> Unblock`;
-            blockBtn.className = "glass-btn success";
             blockedNotice.style.display = 'block';
             footerControls.style.opacity = '0.3';
             footerControls.style.pointerEvents = 'none';
         } else {
-            blockBtn.innerHTML = `<i class="fa-solid fa-ban"></i> Block`;
-            blockBtn.className = "glass-btn danger";
             blockedNotice.style.display = 'none';
             footerControls.style.opacity = '1';
             footerControls.style.pointerEvents = 'auto';
         }
     }
-    function toggleBlockUser() {
+    // ============ 3-DOT MENU ============
+    function toggle3DotMenu(event) {
+        event.stopPropagation();
+        const menu = document.getElementById('chat-3dot-menu');
+        menu.classList.toggle('active');
+    }
+    document.addEventListener('click', function(e) {
+        const menu = document.getElementById('chat-3dot-menu');
+        if (menu && menu.classList.contains('active')) {
+            if (!menu.contains(e.target)) menu.classList.remove('active');
+        }
+    });
+    function menuRefreshChat() {
+        document.getElementById('chat-3dot-menu').classList.remove('active');
+        renderChatThread();
+        showToast('Chat refreshed!', '#3b82f6');
+    }
+    function menuSearchChat() {
+        document.getElementById('chat-3dot-menu').classList.remove('active');
+        const q = prompt('Search messages by text or amount:');
+        if (!q) return;
+        if (!currentActiveChatContact) return;
+        const thread = quickPayThreads[currentActiveChatContact.uid] || [];
+        const found = thread.filter(item => {
+            if (item.kind === 'text') return (item.text || '').toLowerCase().includes(q.toLowerCase());
+            if (item.kind === 'payment') return String(item.amount).includes(q);
+            return false;
+        });
+        if (found.length === 0) showToast('No matching messages', '#ef4444');
+        else {
+            renderChatThreadFiltered(found);
+            showToast(`Found ${found.length} matches`, '#10b981');
+        }
+    }
+    function renderChatThreadFiltered(items) {
+        const container = document.getElementById('chat-messages-container');
+        container.innerHTML = `<div style="font-size:11px; color:var(--text-sub); text-align:center; padding:6px;">🔍 Filtered results (${items.length})</div>`;
+        items.forEach(item => {
+            if (item.kind === 'text') {
+                const msg = document.createElement('div');
+                msg.className = 'chat-text-msg';
+                msg.innerText = item.text;
+                container.appendChild(msg);
+            } else if (item.kind === 'payment') {
+                const bubble = document.createElement('div');
+                bubble.className = 'chat-bubble-card';
+                bubble.innerHTML = `<div style="font-size:10.5px; color:var(--text-sub); margin-bottom:6px;"><i class="fa-solid fa-circle-check" style="color:var(--green-accent);"></i> Payment Sent</div><div style="font-size:24px; font-weight:800; color:var(--green-accent);">₹${Number(item.amount).toFixed(2)}</div><div style="font-size:10px; color:var(--text-sub); margin-top:6px; text-align:right;">${sanitizeText(item.time)}</div>`;
+                container.appendChild(bubble);
+            }
+        });
+        container.scrollTop = 0;
+    }
+    function menuBlockUser() {
+        document.getElementById('chat-3dot-menu').classList.remove('active');
         if (!currentActiveChatContact) return;
         const uid = currentActiveChatContact.uid;
         if (blockedUsersList.includes(uid)) {
             blockedUsersList = blockedUsersList.filter(id => id !== uid);
-            localStorage.setItem('blocked_users_list', JSON.stringify(blockedUsersList));
+            localStorage.setItem('blocked_users_list_' + sessionUserUid, JSON.stringify(blockedUsersList));
             updateBlockStatusUI();
             showToast(`Unblocked ${currentActiveChatContact.name}`, '#10b981');
             return;
         }
-        showConfirm('Block User', `Block ${currentActiveChatContact.name}?`, () => {
+        showConfirm('Block User', `Block ${currentActiveChatContact.name}? You won't receive messages from them.`, () => {
             blockedUsersList.push(uid);
-            localStorage.setItem('blocked_users_list', JSON.stringify(blockedUsersList));
+            localStorage.setItem('blocked_users_list_' + sessionUserUid, JSON.stringify(blockedUsersList));
             updateBlockStatusUI();
             showToast(`Blocked ${currentActiveChatContact.name}`, '#ef4444');
         });
+    }
+    function openBlockedListModal() {
+        const container = document.getElementById('blocked-users-list-container');
+        if (blockedUsersList.length === 0) {
+            container.innerHTML = '<p style="font-size:12px; color:var(--text-sub); text-align:center; padding:14px;">No blocked users.</p>';
+        } else {
+            container.innerHTML = '';
+            blockedUsersList.forEach(uid => {
+                const cached = userProfileCache[uid] || {};
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; align-items:center; gap:10px; padding:10px; background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:12px; margin-bottom:8px;';
+                const avatarHtml = getUserAvatarHTML(uid, cached.name || `User ${uid}`, 40);
+                row.innerHTML = `${avatarHtml}<div style="flex:1;"><div style="font-weight:700; font-size:13px;">${sanitizeText(cached.name || 'User ' + uid)}</div><div style="font-size:10.5px; color:var(--text-sub);">UID: ${uid}</div></div><button class="glass-btn success" style="width:auto; padding:6px 12px; font-size:11.5px;" onclick="unblockFromList('${uid}')">Unblock</button>`;
+                container.appendChild(row);
+            });
+        }
+        openModal('modal-blocked-list');
+    }
+    function unblockFromList(uid) {
+        blockedUsersList = blockedUsersList.filter(id => id !== uid);
+        localStorage.setItem('blocked_users_list_' + sessionUserUid, JSON.stringify(blockedUsersList));
+        openBlockedListModal();
+        showToast('Unblocked', '#10b981');
+        updateBlockStatusUI();
     }
     function renderChatThread() {
         if (!currentActiveChatContact) return;
@@ -1516,6 +1642,13 @@
                 bubble.className = 'chat-bubble-card';
                 bubble.innerHTML = `<div style="font-size:10.5px; color:var(--text-sub); margin-bottom:6px;"><i class="fa-solid fa-circle-check" style="color:var(--green-accent);"></i> Payment Sent</div><div style="font-size:24px; font-weight:800; color:var(--green-accent);">₹${Number(item.amount).toFixed(2)}</div><div style="font-size:10px; color:var(--text-sub); margin-top:6px; text-align:right;">${sanitizeText(item.time)}</div>`;
                 container.appendChild(bubble);
+                // Payment note white tilted card
+                if (item.note && item.note.trim()) {
+                    const noteCard = document.createElement('div');
+                    noteCard.className = 'payment-note-card';
+                    noteCard.innerHTML = `<i class="fa-solid fa-note-sticky"></i>${sanitizeText(item.note)}`;
+                    container.appendChild(noteCard);
+                }
             }
         });
         container.scrollTop = container.scrollHeight;
@@ -1529,15 +1662,47 @@
         const uid = currentActiveChatContact.uid;
         if (!quickPayThreads[uid]) quickPayThreads[uid] = [];
         quickPayThreads[uid].push({ kind: 'text', text, timestamp: Date.now(), time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
-        localStorage.setItem('quickpay_threads', JSON.stringify(quickPayThreads));
+        localStorage.setItem('quickpay_threads_' + sessionUserUid, JSON.stringify(quickPayThreads));
         txtInput.value = '';
         renderChatThread();
     }
-    async function submitQuickPayTransfer() {
+
+    // ============ PAY WITH NOTE PAGE ============
+    function openPayWithNotePage() {
         if (!currentActiveChatContact) return;
         if (blockedUsersList.includes(currentActiveChatContact.uid)) return showToast('User is blocked', '#ef4444');
-        const amtInput = document.getElementById('chat-pay-amount-input');
-        const amount = parseFloat(amtInput.value);
+        document.getElementById('pwn-user-title').innerText = currentActiveChatContact.name;
+        document.getElementById('pwn-user-uid').innerText = `UID: ${currentActiveChatContact.uid}`;
+        document.getElementById('pwn-pay-to-user').innerText = currentActiveChatContact.name;
+        const avatarDiv = document.getElementById('pwn-user-avatar');
+        const bigAvatar = document.getElementById('pwn-big-avatar');
+        const cached = userProfileCache[currentActiveChatContact.uid];
+        const photo = currentActiveChatContact.photo || cached?.photo;
+        if (photo) {
+            avatarDiv.innerHTML = `<img src="${photo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+            bigAvatar.innerHTML = `<img src="${photo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+        } else {
+            avatarDiv.innerText = (currentActiveChatContact.name || 'U').charAt(0).toUpperCase();
+            bigAvatar.innerText = (currentActiveChatContact.name || 'U').charAt(0).toUpperCase();
+        }
+        document.getElementById('pwn-amount-input').value = '';
+        document.getElementById('pwn-amount-display').innerText = '0';
+        document.getElementById('pwn-note-input').value = '';
+        document.getElementById('page-pay-with-note').classList.add('active');
+    }
+    function closePayWithNotePage() {
+        document.getElementById('page-pay-with-note').classList.remove('active');
+    }
+    document.addEventListener('input', function(e) {
+        if (e.target && e.target.id === 'pwn-amount-input') {
+            const v = e.target.value || '0';
+            document.getElementById('pwn-amount-display').innerText = v;
+        }
+    });
+    async function confirmPayWithNote() {
+        if (!currentActiveChatContact) return;
+        const amount = parseFloat(document.getElementById('pwn-amount-input').value);
+        const note = document.getElementById('pwn-note-input').value.trim();
         if (!amount || amount <= 0) return showToast('Enter a valid amount', '#ef4444');
         try {
             const res = await fetch(`${ENGINE_API_ENDPOINT}/api/mini-app/peer-transfer`, {
@@ -1547,21 +1712,21 @@
             const r = await res.json();
             if (r.error) return showToast(r.error, '#ef4444');
             showToast('Payment sent!', '#10b981');
-            recordPaymentInThread(amount);
-            amtInput.value = '';
+            recordPaymentInThread(amount, note);
+            closePayWithNotePage();
             fetchUserData(true);
             if (!quickPayContacts.some(c => c.uid === currentActiveChatContact.uid && c.ownerUid === sessionUserUid)) {
                 quickPayContacts.push({ uid: currentActiveChatContact.uid, name: currentActiveChatContact.name, ownerUid: sessionUserUid });
-                localStorage.setItem('quickpay_contacts', JSON.stringify(quickPayContacts));
+                localStorage.setItem('quickpay_contacts_' + sessionUserUid, JSON.stringify(quickPayContacts));
                 renderQuickPayPeopleGrid();
             }
         } catch (err) { showToast('Network error', '#ef4444'); }
     }
-    function recordPaymentInThread(amount) {
+    function recordPaymentInThread(amount, note = '') {
         const uid = currentActiveChatContact.uid;
         if (!quickPayThreads[uid]) quickPayThreads[uid] = [];
-        quickPayThreads[uid].push({ kind: 'payment', amount, timestamp: Date.now(), time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
-        localStorage.setItem('quickpay_threads', JSON.stringify(quickPayThreads));
+        quickPayThreads[uid].push({ kind: 'payment', amount, note, timestamp: Date.now(), time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
+        localStorage.setItem('quickpay_threads_' + sessionUserUid, JSON.stringify(quickPayThreads));
         renderChatThread();
         renderQuickPayTransactionHistory();
     }
@@ -1607,7 +1772,6 @@
             if (r.success) {
                 showToast('UPI saved!', '#10b981');
                 if (window.__userData) window.__userData.upi = upi;
-                document.getElementById('wallet-upi-display').innerText = upi;
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
@@ -1676,7 +1840,6 @@
             if (r.success) {
                 showToast('UPI saved!', '#10b981');
                 if (window.__userData) window.__userData.upi = upi;
-                document.getElementById('wallet-upi-display').innerText = upi;
             } else showToast(r.error || 'Failed', '#ef4444');
         } catch (e) { showToast('Network error', '#ef4444'); }
     }
@@ -1755,7 +1918,7 @@
                 return;
             }
             box.innerHTML = '';
-            rewards.forEach(r => {
+            rewards.forEach((r, idx) => {
                 const match = String(r).match(/\+₹([\d.]+)/);
                 const amt = match ? parseFloat(match[1]) : 0;
                 let icon = 'fa-gift'; let iconColor = 'var(--green-accent)'; let title = 'Reward';
@@ -1765,12 +1928,16 @@
                 else if (lowerR.includes('referral')) { icon = 'fa-users'; iconColor = 'var(--yellow-accent)'; title = 'Referral Bonus'; }
                 else if (lowerR.includes('admin') || lowerR.includes('balance credit')) { icon = 'fa-user-shield'; iconColor = 'var(--red-brand)'; title = 'Admin Reward'; }
                 const cleanText = String(r).replace(/\+₹[\d.]+/, '').replace(/[():]/g, '').trim();
+                const isApproved = lowerR.includes('approv') || lowerR.includes('credit') || lowerR.includes('bonus') || lowerR.includes('reward');
+                const isRejected = lowerR.includes('reject') || lowerR.includes('fail');
                 const item = document.createElement('div');
                 item.className = 'reward-item';
+                item.style.cursor = 'pointer';
+                item.onclick = () => showRewardPopup({ title, amt, text: cleanText, icon, iconColor, date: '' });
                 item.innerHTML = `
                     <div class="reward-item-icon" style="background:${iconColor}22; color:${iconColor};"><i class="fa-solid ${icon}"></i></div>
                     <div class="reward-item-info">
-                        <div class="reward-item-title">${title}</div>
+                        <div class="reward-item-title">${title} ${isApproved ? '<span class="tick-approve"><i class="fa-solid fa-check"></i></span>' : (isRejected ? '<span class="tick-reject"><i class="fa-solid fa-xmark"></i></span>' : '')}</div>
                         <div class="reward-item-meta">${sanitizeText(cleanText || 'Reward credited')}</div>
                     </div>
                     <div class="reward-item-amt" style="color:var(--green-accent);">+₹${amt.toFixed(2)}</div>
@@ -1788,16 +1955,17 @@
                 const amt = Number(h.amount || 0);
                 const status = String(h.status || '').toLowerCase();
                 let statusColor = 'var(--yellow-accent)';
-                if (status.includes('approved')) statusColor = 'var(--green-accent)';
-                else if (status.includes('rejected')) statusColor = '#f87171';
+                let statusIcon = '<i class="fa-solid fa-clock"></i>';
+                if (status.includes('approved')) { statusColor = 'var(--green-accent)'; statusIcon = '<span class="tick-approve"><i class="fa-solid fa-check"></i></span>'; }
+                else if (status.includes('rejected')) { statusColor = '#f87171'; statusIcon = '<span class="tick-reject"><i class="fa-solid fa-xmark"></i></span>'; }
                 const item = document.createElement('div');
                 item.className = 'reward-item';
                 item.style.cursor = 'pointer';
-                item.onclick = () => showPayoutDetail(h);
+                item.onclick = () => showPayoutPopup(h);
                 item.innerHTML = `
                     <div class="reward-item-icon" style="background:${statusColor}22; color:${statusColor};"><i class="fa-solid fa-money-bill-transfer"></i></div>
                     <div class="reward-item-info">
-                        <div class="reward-item-title">₹${amt.toFixed(2)} <span style="font-size:10.5px; font-weight:600; color:${statusColor};">• ${sanitizeText(h.status || '')}</span></div>
+                        <div class="reward-item-title">₹${amt.toFixed(2)} ${statusIcon}</div>
                         <div class="reward-item-meta">${sanitizeText(h.method || 'UPI')} • ${sanitizeText(h.date || '')}</div>
                     </div>
                     <i class="fa-solid fa-chevron-right" style="color:var(--text-sub); font-size:12px;"></i>
@@ -1806,22 +1974,40 @@
             });
         }
     }
-    function showPayoutDetail(h) {
+    // ============ PROFILE HISTORY POPUP ============
+    function showPayoutPopup(h) {
         const u = window.__userData || {};
         const upiVal = u.upi || 'not linked';
-        const detail = `
-            <div class="glass-card">
-                <h4 class="admin-section-title" style="margin-top:0;"><i class="fa-solid fa-money-bill-transfer"></i> Payout Details</h4>
-                <div class="detail-row"><span class="label">Amount</span><span class="value" style="color:var(--green-accent);">₹${Number(h.amount||0).toFixed(2)}</span></div>
-                <div class="detail-row"><span class="label">Method</span><span class="value">${sanitizeText(h.method || 'UPI')}</span></div>
-                <div class="detail-row"><span class="label">Status</span><span class="value">${sanitizeText(h.status || 'Pending')}</span></div>
-                <div class="detail-row"><span class="label">Destination UPI</span><span class="value" style="font-size:11px; word-break:break-all;">${sanitizeText(upiVal)}</span></div>
-                <div class="detail-row"><span class="label">User</span><span class="value">${sanitizeText(u.name || 'You')}</span></div>
-                <div class="detail-row"><span class="label">Date</span><span class="value">${sanitizeText(h.date || 'N/A')}</span></div>
-            </div>
+        const body = document.getElementById('modal-history-detail-body');
+        const status = String(h.status || 'Pending').toLowerCase();
+        let statusIcon = '<i class="fa-solid fa-clock" style="color:#f59e0b;"></i>';
+        let statusColor = '#f59e0b';
+        if (status.includes('approved')) { statusIcon = '<span class="tick-approve"><i class="fa-solid fa-check"></i></span>'; statusColor = 'var(--green-accent)'; }
+        else if (status.includes('rejected')) { statusIcon = '<span class="tick-reject"><i class="fa-solid fa-xmark"></i></span>'; statusColor = '#f87171'; }
+        body.innerHTML = `
+            <h3 style="font-size:15px; margin-bottom:14px;"><i class="fa-solid fa-money-bill-transfer" style="color:var(--green-accent);"></i> Payout Details</h3>
+            <div class="detail-row"><span class="label">Amount</span><span class="value" style="color:var(--green-accent);">₹${Number(h.amount||0).toFixed(2)}</span></div>
+            <div class="detail-row"><span class="label">Method</span><span class="value">${sanitizeText(h.method || 'UPI')}</span></div>
+            <div class="detail-row"><span class="label">Status</span><span class="value" style="color:${statusColor}; display:flex; align-items:center; gap:6px;">${sanitizeText(h.status || 'Pending')} ${statusIcon}</span></div>
+            <div class="detail-row"><span class="label">Destination UPI</span><span class="value" style="font-size:11px; word-break:break-all;">${sanitizeText(upiVal)}</span></div>
+            <div class="detail-row"><span class="label">User</span><span class="value">${sanitizeText(u.name || 'You')}</span></div>
+            <div class="detail-row"><span class="label">Date</span><span class="value">${sanitizeText(h.date || 'N/A')}</span></div>
+            <button class="glass-btn" style="margin-top:14px;" onclick="closeModal('modal-history-detail')">Close</button>
         `;
-        const container = document.getElementById('history-content-container');
-        container.innerHTML = detail + `<button class="glass-btn" style="margin-top:14px;" onclick="loadHistoryPage()"><i class="fa-solid fa-chevron-left"></i> Back</button>`;
+        openModal('modal-history-detail');
+    }
+    function showRewardPopup({ title, amt, text, icon, iconColor, date }) {
+        const body = document.getElementById('modal-history-detail-body');
+        body.innerHTML = `
+            <h3 style="font-size:15px; margin-bottom:14px;"><i class="fa-solid ${icon}" style="color:${iconColor};"></i> Reward Details</h3>
+            <div class="detail-row"><span class="label">Type</span><span class="value">${sanitizeText(title)}</span></div>
+            <div class="detail-row"><span class="label">Amount</span><span class="value" style="color:var(--green-accent);">+₹${Number(amt||0).toFixed(2)}</span></div>
+            <div class="detail-row"><span class="label">Details</span><span class="value" style="font-size:11px;">${sanitizeText(text || 'Reward credited')}</span></div>
+            <div class="detail-row"><span class="label">Status</span><span class="value" style="color:var(--green-accent); display:flex; align-items:center; gap:6px;">Approved <span class="tick-approve"><i class="fa-solid fa-check"></i></span></span></div>
+            ${date ? `<div class="detail-row"><span class="label">Date</span><span class="value">${sanitizeText(date)}</span></div>` : ''}
+            <button class="glass-btn" style="margin-top:14px;" onclick="closeModal('modal-history-detail')">Close</button>
+        `;
+        openModal('modal-history-detail');
     }
 
     async function loadLeaderboard() {
@@ -2573,6 +2759,11 @@
                 return;
             }
             const newUsers = r.users || [];
+            // Cache profile pics
+            newUsers.forEach(u => {
+                if (u.photo) cacheUserProfile(u.id, u.name, u.photo);
+            });
+            saveProfileCache();
             regUsersCache = regUsersCache.concat(newUsers);
             regUsersHasMore = !!r.hasMore;
             const total = r.total || regUsersCache.length;
@@ -2629,7 +2820,7 @@
                 return;
             }
             const u = r.user;
-            if (u.name) cacheUserProfile(u.id, u.name, userProfileCache[u.id]?.photo);
+            if (u.name) cacheUserProfile(u.id, u.name, u.photo || userProfileCache[u.id]?.photo);
             const withdrawals = r.withdrawals || [];
             const taskSubs = r.taskSubmissions || [];
             const tick = u.verified ? ' <span class="blue-tick-badge"><i class="fa-solid fa-check"></i></span>' : '';
@@ -2656,8 +2847,6 @@
                     <div class="detail-row"><span class="label">UPI</span><span class="value">${sanitizeText(u.upi || 'not linked')}</span></div>
                     <div class="detail-row"><span class="label">Wallet</span><span class="value">${sanitizeText(u.wallet || 'not linked')}</span></div>
                     <div class="detail-row"><span class="label">Total Withdrawn</span><span class="value">₹${Number(u.totalWithdrawn || 0).toFixed(2)}</span></div>
-                    <div class="detail-row"><span class="label">Invites</span><span class="value">${(u.invites || []).length}</span></div>
-                    <div class="detail-row"><span class="label">Completed Tasks</span><span class="value">${(u.completedTasks || []).length}</span></div>
                     <div class="detail-row"><span class="label">Status</span><span class="value" style="color:${u.isBanned ? '#f87171' : 'var(--green-accent)'};">${u.isBanned ? '🚫 Banned' : '✅ Active'}</span></div>
                     <div class="detail-row"><span class="label">Verified</span><span class="value">${u.verified ? '✅ Yes' : '❌ No'}</span></div>
                 </div>
@@ -2675,7 +2864,6 @@
                                 <span style="font-size:10.5px; color:${w.status === 'Approved' ? 'var(--green-accent)' : w.status === 'Rejected' ? '#f87171' : 'var(--yellow-accent)'};">${w.status}</span>
                             </div>
                             <div style="font-size:10.5px; color:var(--text-sub); word-break:break-all;">→ ${sanitizeText(w.destination)}</div>
-                            <div style="font-size:9.5px; color:var(--text-sub); margin-top:3px;">${w.timestamp ? new Date(w.timestamp).toLocaleString() : 'N/A'}</div>
                         </div>
                     `).join('')}
                 </div>
@@ -2687,7 +2875,6 @@
                                 <b>Task ID: ${sanitizeText(t.taskId)}</b>
                                 <span style="color:var(--green-accent);">₹${t.amount}</span>
                             </div>
-                            <div style="font-size:10.5px; color:var(--text-sub);">${t.timestamp ? new Date(t.timestamp).toLocaleString() : 'N/A'}</div>
                         </div>
                     `).join('')}
                 </div>
@@ -2790,18 +2977,9 @@
                     const btnEl = document.createElement('button');
                     btnEl.className = 'glass-btn';
                     btnEl.style.cssText = 'flex:1; padding:11px 6px; font-size:11.5px;';
-                    const styleKey = b.style && b.style !== 'none' ? b.style : '';
-                    if (styleKey === 'primary') btnEl.style.background = 'linear-gradient(135deg, #3b82f6, #1d4ed8)';
-                    else if (styleKey === 'success') btnEl.style.background = 'linear-gradient(135deg, #10b981, #047857)';
-                    else if (styleKey === 'danger') btnEl.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
                     btnEl.innerText = b.label;
                     btnEl.onclick = () => openInlineEditSheet(b.key, b.label, b.style || 'none');
                     rowDiv.appendChild(btnEl);
-                }
-                if (r.buttons.length % 2 === 1 && i + 1 >= r.buttons.length) {
-                    const spacer = document.createElement('div');
-                    spacer.style.cssText = 'flex:1;';
-                    rowDiv.appendChild(spacer);
                 }
                 container.appendChild(rowDiv);
             }
@@ -2815,8 +2993,7 @@
         const styleOptions = `Choose style:\n- primary (blue)\n- success (green)\n- danger (red)\n- none (default)\n\nCurrent: ${style}`;
         const newStyle = prompt(styleOptions, style);
         if (newStyle === null) return;
-        const styleClean = newStyle.trim().toLowerCase();
-        saveInlineButtonUpdate(key, newLabel.trim(), styleClean);
+        saveInlineButtonUpdate(key, newLabel.trim(), newStyle.trim().toLowerCase());
     }
     async function saveInlineButtonUpdate(key, newLabel, newStyle) {
         try {
@@ -2872,12 +3049,6 @@
                     else if (styleKey === 'danger') b.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
                     b.innerText = btn.replace(/[\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]/gu, '').trim() || btn;
                     b.onclick = () => openKeyboardEditor(rIdx, cIdx);
-                    let longPressTimer = null;
-                    b.addEventListener('touchstart', () => {
-                        longPressTimer = setTimeout(() => { openKeyboardEditor(rIdx, cIdx); }, 600);
-                    });
-                    b.addEventListener('touchend', () => clearTimeout(longPressTimer));
-                    b.addEventListener('touchmove', () => clearTimeout(longPressTimer));
                     rowDiv.appendChild(b);
                 });
                 container.appendChild(rowDiv);
@@ -2894,13 +3065,6 @@
         editor.innerHTML = `
             <div class="glass-card" style="border-color:var(--purple-accent);">
                 <h4 style="font-size:13px; margin-bottom:10px;">✏️ Edit Button [Row ${rIdx + 1}, Col ${cIdx + 1}]</h4>
-                <p style="font-size:12px; color:var(--text-sub); margin-bottom:10px;">Current: <b>${sanitizeText(currentName)}</b></p>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'up')"><i class="fa-solid fa-arrow-up"></i> Up</button>
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'down')"><i class="fa-solid fa-arrow-down"></i> Down</button>
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'left')"><i class="fa-solid fa-arrow-left"></i> Left</button>
-                    <button class="glass-btn" style="font-size:11px; padding:8px;" onclick="adminMoveKeyboard(${rIdx}, ${cIdx}, 'right')"><i class="fa-solid fa-arrow-right"></i> Right</button>
-                </div>
                 <input type="text" id="kb-edit-name" class="glass-input" value="${sanitizeText(currentName)}" placeholder="Button name">
                 <select id="kb-edit-style" class="glass-input">
                     <option value="none" ${currentStyle==='none'?'selected':''}>No Style</option>
@@ -2909,24 +3073,9 @@
                     <option value="danger" ${currentStyle==='danger'?'selected':''}>Danger (Red)</option>
                 </select>
                 <button class="glass-btn primary" onclick="adminSaveKeyboardButton(${rIdx}, ${cIdx})"><i class="fa-solid fa-save"></i> Save</button>
-                <button class="glass-btn" style="margin-top:6px;" onclick="document.getElementById('admin-keyboard-editor').innerHTML=''"><i class="fa-solid fa-xmark"></i> Close</button>
             </div>
         `;
         editor.scrollIntoView({ behavior: 'smooth' });
-    }
-    async function adminMoveKeyboard(rIdx, cIdx, direction) {
-        try {
-            const res = await fetch(`${ENGINE_API_ENDPOINT}/api/admin/keyboard-layout/move`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ adminId: sessionUserUid, r: rIdx, c: cIdx, direction })
-            });
-            const r = await res.json();
-            if (r.success) {
-                showToast('Moved!', '#10b981');
-                loadAdminKeyboardLayout();
-                document.getElementById('admin-keyboard-editor').innerHTML = '';
-            } else showToast(r.error || 'Failed', '#ef4444');
-        } catch (e) { showToast('Network error', '#ef4444'); }
     }
     async function adminSaveKeyboardButton(rIdx, cIdx) {
         const newName = document.getElementById('kb-edit-name').value.trim();
